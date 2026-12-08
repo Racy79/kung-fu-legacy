@@ -40,6 +40,20 @@ export default function Integration() {
           The material may be the same.<br />The attention is not.
         </motion.p>
 
+        <motion.div
+          variants={fadeUp}
+          className="relative overflow-hidden mb-20"
+          style={{ aspectRatio: '4/3' }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/chi-sau.webp"
+            alt="Chi Sau — private Wing Chun instruction at Kung Fu Legacy"
+            className="w-full h-full object-cover object-[50%_60%]"
+          />
+          <div className="absolute inset-0 bg-black/10" />
+        </motion.div>
+
         <motion.p variants={fadeUp} className="label mb-10">
           In private instruction:
         </motion.p>
