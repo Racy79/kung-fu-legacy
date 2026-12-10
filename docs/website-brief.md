@@ -81,3 +81,9 @@ Run git pull first, then show each change as a diff and wait for approval before
 - Testimonials stay hidden (`SHOW_TESTIMONIALS = false` in `Testimonials.tsx`) until real quotes exist,
   so placeholder cards never show on the live site.
 - Visible `[PLACEHOLDER: ...]` text in `Voice.tsx` and `Legacy.tsx` must be filled in before deploying.
+
+## Copy waiting on Rafael (kept OUT of the site code until final)
+Rule (Rafael, 2026-12-10): no placeholder text anywhere in the site code, not even hidden. A line goes in only when it is final.
+- **Voice section, "From Rafael":** "I have spent more than thirty years in ___, and my training has been recognized across ___ lineages." Needs: the exact field (Wing Chun or martial arts) and which/how many lineages.
+- **Legacy section, family name:** "Moy Don Xùn is his kung fu family name. In the Moy Yat tradition, a family name is given by one's Sifu and marks a student as belonging to the family, not only to the class." Needs: confirm the tradition sentence; what "Xùn" means and when it was given.
+- **Testimonials:** 1–3 real student quotes (first name or initials, optional short descriptor).

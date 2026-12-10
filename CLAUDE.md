@@ -24,7 +24,8 @@ Read this first, every session. It is the short single source of truth. Details 
 6. Record every decision in `DECISIONS.md` (date / decision / reason / source).
 
 ## Hard rules
-- **Never invent** testimonials, credentials, lineage facts, numbers or quotes. Use `[PLACEHOLDER]`.
+- **Never invent** testimonials, credentials, lineage facts, numbers or quotes. In docs, mark gaps `[PLACEHOLDER]`.
+- **No placeholder text in the site code, not even hidden or commented out.** A line goes on the site only when it is final; until then, park it in `docs/website-brief.md` ("Copy waiting on Rafael").
 - **Never commit secrets** (.env, API keys, the Gmail app password, webhook secrets/URLs).
 - **Never publish the home street address.** City only.
 - **Keep the site's voice:** calm, serious, traditional, mentor-level. No hype, no sales-speak.

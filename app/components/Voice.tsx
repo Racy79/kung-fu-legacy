@@ -70,11 +70,6 @@ export default function Voice() {
 
         <motion.div variants={stagger} className="space-y-8">
 
-          {/* TODO (Rafael): hidden until you fill both placeholders. Then remove these comment marks.
-          <motion.p variants={fadeUp} className="body text-bone/70">
-            I have spent more than thirty years in [PLACEHOLDER: Wing Chun / the martial arts], and my training has been recognized across [PLACEHOLDER: how many, or which] lineages.
-          </motion.p>
-          */}
 
           <motion.p variants={fadeUp} className="body text-bone/70">
             Like many practitioners, I spent years learning forms, drills, applications, and techniques.

@@ -3,36 +3,15 @@
 import { motion } from 'framer-motion'
 
 // ─────────────────────────────────────────────────────────────────────────────
-// FROM STUDENTS — PLACEHOLDER SCAFFOLD
-// Real quotes only. Never invent or polish a quote.
-// Set SHOW_TESTIMONIALS to true only once all three cards hold real quotes;
-// until then the placeholders never appear on the live site.
+// FROM STUDENTS
+// Real quotes only, in the student's own words. Never invent or polish a quote.
+// Add each one as { quote, name (first name or initials), descriptor (optional) }.
+// The section stays hidden until SHOW_TESTIMONIALS is true AND at least one quote exists.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const SHOW_TESTIMONIALS = false
 
-const testimonials = [
-  {
-    // TODO (Rafael): real student quote, 1–3 sentences, in their own words.
-    quote: '[TODO: student quote]',
-    // TODO: first name or initials only, e.g. 'M.R.' or 'David'
-    name: '[TODO: name]',
-    // TODO: one short descriptor, e.g. 'Apprentice since 2026'. Leave out profession if they prefer privacy.
-    descriptor: '[TODO: descriptor]',
-  },
-  {
-    // TODO (Rafael): real student quote
-    quote: '[TODO: student quote]',
-    name: '[TODO: name]',
-    descriptor: '[TODO: descriptor]',
-  },
-  {
-    // TODO (Rafael): real student quote
-    quote: '[TODO: student quote]',
-    name: '[TODO: name]',
-    descriptor: '[TODO: descriptor]',
-  },
-]
+const testimonials: { quote: string; name: string; descriptor?: string }[] = []
 
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -46,7 +25,7 @@ const stagger = {
 }
 
 export default function Testimonials() {
-  if (!SHOW_TESTIMONIALS) return null
+  if (!SHOW_TESTIMONIALS || testimonials.length === 0) return null
 
   return (
     <section className="section-pad bg-espresso/15">
