@@ -1,29 +1,14 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextResponse } from 'next/server'
 
-export async function GET(req: NextRequest) {
-  const { searchParams } = new URL(req.url)
-  const name = searchParams.get('name') || ''
-  const email = searchParams.get('email') || ''
-
-  if (!email) {
-    return new NextResponse('Missing email', { status: 400 })
-  }
-
-  try {
-    await fetch('https://services.leadconnectorhq.com/hooks/rIR3dkE4oVG2xej3Rs5T/webhook-trigger/06520890-7e4a-4168-8de5-78af25a988cc', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, name }),
-    })
-  } catch (err) {
-    console.error('GHL accept webhook error:', err)
-  }
-
+// Old Accept / Reject address from before 2026-12-10 (it called GoHighLevel,
+// which is no longer used). Links in older notification emails land here.
+// New notification emails use the secure /decide confirm page instead.
+export async function GET() {
   return new NextResponse(
-    `<!DOCTYPE html><html><body style="font-family:sans-serif;max-width:480px;margin:80px auto;text-align:center;color:#1a1a1a">
-      <h2 style="color:#C6A962">Acceptance sent</h2>
-      <p>${name} (${email}) has been accepted and notified.</p>
+    `<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"></head><body style="font-family:sans-serif;max-width:480px;margin:80px auto;text-align:center;color:#1a1a1a">
+      <h2 style="color:#C6A962">This link is no longer used</h2>
+      <p>Nothing was sent. Please reply to the applicant directly, or use the buttons in a newer application email.</p>
     </body></html>`,
-    { headers: { 'Content-Type': 'text/html' } }
+    { status: 410, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
   )
 }

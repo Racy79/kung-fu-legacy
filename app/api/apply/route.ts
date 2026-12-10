@@ -1,66 +1,94 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { Resend } from 'resend'
+import { decisionUrl } from '@/lib/automation/decisionLinks'
+import { notifyEmail, receivedEmail, sendEmail } from '@/lib/automation/emails'
+import { appendApplicant, STATUS } from '@/lib/automation/sheet'
+import { clean, firstName, isEmail, nowCentral } from '@/lib/automation/text'
 
-const RECIPIENTS = [
-  'rafaelgonzalezrosado@gmail.com',
-]
+// What happens when someone submits the application form:
+// 1. The application is checked and cleaned.
+// 2. It is added to the Applicants Google Sheet (status: Applied).
+// 3. Rafael gets an email with the answers and secure Accept / Reject buttons.
+// 4. The applicant gets a short "received" email.
+// A failure in one step is logged and does not stop the others.
 
 export async function POST(req: NextRequest) {
-  const resend = new Resend(process.env.RESEND_API_KEY)
-  const body = await req.json()
-  const { fullName, phone, email, experience, profession, whyTrain, whatYouBring, developGoals, commitToTraining, acceptChallenge, willTravel, understandCommunity, utm_source, utm_medium, utm_campaign } = body
-
-  const encodedName = encodeURIComponent(fullName)
-  const encodedEmail = encodeURIComponent(email)
-  const acceptUrl = `https://thekungfulegacy.com/api/accept-webhook?name=${encodedName}&email=${encodedEmail}`
-  const rejectUrl = `https://thekungfulegacy.com/api/reject-webhook?name=${encodedName}&email=${encodedEmail}`
-
-  const html = `
-    <h2 style="color:#C6A962;margin:0 0 16px">🥋 New Application — Kung Fu Legacy</h2>
-    <table style="font-family:sans-serif;font-size:15px;color:#1a1a1a;border-collapse:collapse">
-      <tr><td style="padding:6px 16px 6px 0;color:#666">Name</td><td style="padding:6px 0"><strong>${fullName}</strong></td></tr>
-      <tr><td style="padding:6px 16px 6px 0;color:#666">Phone</td><td style="padding:6px 0">${phone}</td></tr>
-      <tr><td style="padding:6px 16px 6px 0;color:#666">Email</td><td style="padding:6px 0">${email}</td></tr>
-      <tr><td style="padding:6px 16px 6px 0;color:#666">Experience</td><td style="padding:6px 0">${experience}</td></tr>
-      <tr><td style="padding:6px 16px 6px 0;color:#666">Profession / What they're building</td><td style="padding:6px 0">${profession}</td></tr>
-      <tr><td style="padding:6px 16px 6px 0;color:#666">Why they want to train</td><td style="padding:6px 0">${whyTrain}</td></tr>
-      <tr><td style="padding:6px 16px 6px 0;color:#666">What they bring</td><td style="padding:6px 0">${whatYouBring}</td></tr>
-      <tr><td style="padding:6px 16px 6px 0;color:#666">Goals</td><td style="padding:6px 0">${Array.isArray(developGoals) ? developGoals.join(', ') : developGoals}</td></tr>
-      <tr><td style="padding:6px 16px 6px 0;color:#666">Can commit</td><td style="padding:6px 0">${commitToTraining}</td></tr>
-      <tr><td style="padding:6px 16px 6px 0;color:#666">Ready to be led</td><td style="padding:6px 0">${acceptChallenge}</td></tr>
-      <tr><td style="padding:6px 16px 6px 0;color:#666">Will travel</td><td style="padding:6px 0">${willTravel}</td></tr>
-      <tr><td style="padding:6px 16px 6px 0;color:#666">Understands community</td><td style="padding:6px 0">${understandCommunity}</td></tr>
-      <tr><td style="padding:6px 16px 6px 0;color:#666">Source</td><td style="padding:6px 0">${utm_source || 'direct'} / ${utm_medium || '—'} / ${utm_campaign || '—'}</td></tr>
-    </table>
-    <div style="margin-top:32px;display:flex;gap:16px">
-      <a href="${acceptUrl}" style="background:#C6A962;color:#0B0B0B;padding:12px 28px;text-decoration:none;font-family:sans-serif;font-weight:bold;font-size:14px">Accept</a>
-      <a href="${rejectUrl}" style="background:#444;color:#fff;padding:12px 28px;text-decoration:none;font-family:sans-serif;font-weight:bold;font-size:14px;margin-left:16px">Reject</a>
-    </div>
-  `
-
+  let body: Record<string, unknown>
   try {
-    await Promise.all(
-      RECIPIENTS.map((to) =>
-        resend.emails.send({
-          from: 'Kung Fu Legacy <notificaciones@kungfu.house>',
-          to,
-          subject: `Nueva aplicación — ${fullName}`,
-          html,
-        })
-      )
-    )
-  } catch (err) {
-    console.error('Resend error:', err)
+    body = await req.json()
+  } catch {
+    return NextResponse.json({ error: 'Invalid request.' }, { status: 400 })
   }
 
+  const fullName = clean(body.fullName, 120)
+  const email = clean(body.email, 254).toLowerCase()
+  if (!fullName || !isEmail(email)) {
+    return NextResponse.json({ error: 'Please provide your name and a valid email.' }, { status: 400 })
+  }
+
+  const a = {
+    phone: clean(body.phone, 40),
+    experience: clean(body.experience, 200),
+    profession: clean(body.profession),
+    whyTrain: clean(body.whyTrain),
+    whatYouBring: clean(body.whatYouBring),
+    developGoals: clean(body.developGoals, 500),
+    commitToTraining: clean(body.commitToTraining, 100),
+    acceptChallenge: clean(body.acceptChallenge, 100),
+    willTravel: clean(body.willTravel, 100),
+    understandCommunity: clean(body.understandCommunity, 100),
+    source: [body.utm_source || 'direct', body.utm_medium || '—', body.utm_campaign || '—']
+      .map((v) => clean(v, 100))
+      .join(' / '),
+  }
+  const appliedOn = nowCentral()
+
+  // 2. Applicant log
+  let loggedToSheet = false
   try {
-    await fetch('https://services.leadconnectorhq.com/hooks/rIR3dkE4oVG2xej3Rs5T/webhook-trigger/72e483cd-55e9-444e-a76f-3f73d1a52613', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    })
+    loggedToSheet = await appendApplicant([
+      appliedOn, fullName, email, a.phone, STATUS.applied, appliedOn, '',
+      a.experience, a.profession, a.whyTrain, a.whatYouBring, a.developGoals,
+      a.commitToTraining, a.acceptChallenge, a.willTravel, a.understandCommunity,
+      a.source, '',
+    ])
   } catch (err) {
-    console.error('GHL webhook error:', err)
+    console.error('Sheet append failed:', err)
+  }
+
+  // 3. Notify Rafael
+  try {
+    await sendEmail(
+      notifyEmail(
+        [
+          ['Name', fullName],
+          ['Phone', a.phone],
+          ['Email', email],
+          ['Experience', a.experience],
+          ["Profession / What they're building", a.profession],
+          ['Why they want to train', a.whyTrain],
+          ['What they bring', a.whatYouBring],
+          ['Goals', a.developGoals],
+          ['Can commit', a.commitToTraining],
+          ['Ready to be led', a.acceptChallenge],
+          ['Will travel', a.willTravel],
+          ['Understands community', a.understandCommunity],
+          ['Source', a.source],
+        ],
+        fullName,
+        decisionUrl(fullName, email, 'accept'),
+        decisionUrl(fullName, email, 'reject'),
+        loggedToSheet,
+      ),
+    )
+  } catch (err) {
+    console.error('Notify email failed:', err)
+  }
+
+  // 4. "Received" reply to the applicant
+  try {
+    await sendEmail(receivedEmail(email, firstName(fullName)))
+  } catch (err) {
+    console.error('Received email failed:', err)
   }
 
   return NextResponse.json({ ok: true })

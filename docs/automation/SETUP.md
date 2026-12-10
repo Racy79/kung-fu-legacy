@@ -1,0 +1,57 @@
+# Automation Phase 1: one-time setup (Rafael)
+
+About 20 minutes, once. Claude can't do these steps: they involve your logins and secret keys.
+
+## What's already built (branch `claude/automation-phase1`)
+When someone applies:
+1. He's added to the **"Kung Fu Legacy — Applicants"** Sheet (status *Applied*).
+2. You get an email with his answers and **Accept / Reject** buttons.
+3. He gets a short "application received" email.
+
+When you click Accept or Reject, a page opens and asks you to **Confirm**. Only then does he get the invitation (or the decline) and the Sheet updates. Email scanners can't trigger it, and nobody can fake the links.
+
+The wording of all three applicant emails is in `app/lib/automation/emails.ts`, marked DRAFT. Approve or change it before going live.
+
+---
+
+## Step 1: Create the Google "robot" that writes to the Sheet (~10 min)
+1. Go to https://console.cloud.google.com, signed in with the Google account that owns the Sheet.
+2. Top bar → project picker → **New project** → name it `kung-fu-legacy` → Create.
+3. Search bar: **Google Sheets API** → **Enable**.
+4. Search bar: **Service accounts** → **Create service account** → name `kfl-site` → Create and continue → Done (skip the optional steps).
+5. Click the new service account → **Keys** tab → **Add key → Create new key → JSON** → Create. A `.json` file downloads.
+   - This file is a password. **Don't email it, don't put it in the project folder.**
+6. Copy the service account's email (looks like `kfl-site@kung-fu-legacy-xxxx.iam.gserviceaccount.com`).
+
+## Step 2: Share the Sheet with the robot (1 min)
+Open the Applicants Sheet → **Share** → paste the robot's email → **Editor** → untick "Notify" → Share.
+
+## Step 3: Make a secret for the Accept/Reject links (1 min)
+Run this in PowerShell and copy the long line it prints:
+```powershell
+-join ((1..48) | % { [char[]]'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789' | Get-Random })
+```
+
+## Step 4: Add the settings in Easypanel (~5 min)
+Easypanel → kung-fu-legacy service → **Environment** → add these lines → Save:
+
+| Name | Value |
+|---|---|
+| `GOOGLE_SHEET_ID` | `1JqmdvQgmkrRx7tdGV6PhsTZglG7GlzbpSkVz3soq4IA` |
+| `GOOGLE_SERVICE_ACCOUNT_EMAIL` | the robot's email from Step 1.6 |
+| `GOOGLE_PRIVATE_KEY` | from the JSON file: the text after `"private_key": "`, starting `-----BEGIN PRIVATE KEY-----` and ending `-----END PRIVATE KEY-----\n`. Paste it on one line, keep the `\n`s, wrap it in double quotes. |
+| `DECISION_SECRET` | the line from Step 3 |
+| `BOOKING_URL` | your booking page (e.g. Calendly). Leave out to have the email say you'll reach out personally. |
+
+`RESEND_API_KEY` is already there. Leave it.
+
+**Optional, later:** `EMAIL_FROM`. Today emails go out from `notificaciones@kungfu.house` (the only address verified in Resend). To send from `contact@thekungfulegacy.com`, first verify the thekungfulegacy.com domain in Resend (Resend → Domains), then set `EMAIL_FROM=Kung Fu Legacy <contact@thekungfulegacy.com>`.
+
+## Step 5: Go live and test (~3 min)
+1. Tell Claude: "merge and push". Then click **Deploy** in Easypanel.
+2. Submit a test application on the live site with your own second email address.
+3. Check: a row in the Sheet, the notification in your Gmail, the "received" email in the test inbox.
+4. Click **Accept → Confirm**. Check the invitation arrives and the Sheet says *Accepted*.
+5. Delete the test row.
+
+If anything doesn't arrive: Easypanel → kung-fu-legacy → **Logs**, and send Claude what it says.
