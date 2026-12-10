@@ -38,6 +38,14 @@ Payment, contracts and onboarding wait until price and format are decided (DECIS
 
 All wording stays in the site's voice and gets your approval before it goes live.
 
+**Applicant log Sheet (created 2026-12-10):** "Kung Fu Legacy — Applicants" in Rafael's Google Drive, tab "Applicants".
+https://docs.google.com/spreadsheets/d/1JqmdvQgmkrRx7tdGV6PhsTZglG7GlzbpSkVz3soq4IA/edit
+Columns A–R: Applied on · Name · Email · Phone · Status · Status updated · Call booked for · Experience · Profession / What they're building · Why they want to train · What they bring · Goals · Can commit · Ready to be led · Will travel · Understands community · Source · Notes.
+The Sheet is private; the site will only get write access once Rafael shares it with the site's service address (one-time setup step).
+(The older "n8n test leadst" Sheet was a learning exercise; not used.)
+
+**Engine (2026-12-10):** GoHighLevel is no longer active, so the site's GHL calls currently do nothing. Recommended: build the automations into the website itself (no n8n, no GHL). Awaiting Rafael's go-ahead.
+
 ## Later phases (not now)
 - Phase 2, once price and format are decided: agreement → payment → welcome/onboarding.
 - Phase 3: between-session support (practice check-ins, video feedback).
