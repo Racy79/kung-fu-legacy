@@ -3,34 +3,35 @@
 import { motion } from 'framer-motion'
 
 // ─────────────────────────────────────────────────────────────────────────────
-// MEMBER VOICE — PLACEHOLDER SCAFFOLD
-// Set SHOW_TESTIMONIALS to true when real quotes are ready.
-// Replace placeholder data in the `testimonials` array below.
+// FROM STUDENTS — PLACEHOLDER SCAFFOLD
+// Real quotes only. Never invent or polish a quote.
+// Set SHOW_TESTIMONIALS to true only once all three cards hold real quotes;
+// until then the placeholders never appear on the live site.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const SHOW_TESTIMONIALS = false
 
 const testimonials = [
   {
-    // TODO: Replace with real member quote — first-person, unpolished is fine.
-    // Keep it short: 1–3 sentences. Do not edit for polish — authenticity is the point.
-    quote: '[Member quote — to be replaced before enabling]',
-
-    // TODO: First name only, or initials. e.g. 'M.R.' or 'David'
-    name: '[Name]',
-
-    // TODO: One short descriptor. e.g. 'Active Member' / 'Business Owner, San Antonio'
-    // Do not include profession if member prefers privacy.
-    descriptor: '[Descriptor]',
+    // TODO (Rafael): real student quote, 1–3 sentences, in their own words.
+    quote: '[TODO: student quote]',
+    // TODO: first name or initials only, e.g. 'M.R.' or 'David'
+    name: '[TODO: name]',
+    // TODO: one short descriptor, e.g. 'Apprentice since 2026'. Leave out profession if they prefer privacy.
+    descriptor: '[TODO: descriptor]',
   },
-
-  // ── Second voice (optional) ───────────────────────────────────────────────
-  // Uncomment and populate when a second real quote is available.
-  // {
-  //   quote: '[Second member quote — to be replaced before enabling]',
-  //   name: '[Name]',
-  //   descriptor: '[Descriptor]',
-  // },
+  {
+    // TODO (Rafael): real student quote
+    quote: '[TODO: student quote]',
+    name: '[TODO: name]',
+    descriptor: '[TODO: descriptor]',
+  },
+  {
+    // TODO (Rafael): real student quote
+    quote: '[TODO: student quote]',
+    name: '[TODO: name]',
+    descriptor: '[TODO: descriptor]',
+  },
 ]
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -50,7 +51,7 @@ export default function Testimonials() {
   return (
     <section className="section-pad bg-espresso/15">
       <motion.div
-        className="max-w-2xl mx-auto"
+        className="max-w-5xl mx-auto"
         variants={stagger}
         initial="hidden"
         whileInView="show"
@@ -62,18 +63,21 @@ export default function Testimonials() {
 
         <div className="w-px h-12 bg-gold/30 mb-14" />
 
-        <motion.div variants={stagger} className="space-y-16">
+        <motion.div variants={stagger} className="grid gap-8 md:grid-cols-3">
           {testimonials.map((t, i) => (
-            <motion.div key={i} variants={fadeUp}>
-
+            <motion.div
+              key={i}
+              variants={fadeUp}
+              className="flex flex-col justify-between border border-gold/20 bg-matte-black/40 p-8"
+            >
               {/* Quote */}
-              <p className="kfl-pullquote text-bone/80 mb-8">
+              <p className="kfl-pullquote text-bone/80 mb-10">
                 {t.quote}
               </p>
 
               {/* Attribution */}
               <div className="flex items-center gap-4">
-                <div className="w-5 h-px bg-gold/40" />
+                <div className="w-5 h-px bg-gold/40 flex-shrink-0" />
                 <p className="label text-bone/40">
                   {t.name}
                   {t.descriptor && (
@@ -81,7 +85,6 @@ export default function Testimonials() {
                   )}
                 </p>
               </div>
-
             </motion.div>
           ))}
         </motion.div>

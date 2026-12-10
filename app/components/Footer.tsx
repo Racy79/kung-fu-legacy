@@ -27,6 +27,11 @@ export default function Footer() {
           Yip Man &middot; Moy Yat &middot; Moy Don &middot; Moy Don Xùn
         </p>
 
+        {/* Location (city only, never the street address) */}
+        <p className="kfl-ghost mb-8 text-center">
+          Converse, Texas &middot; San Antonio area
+        </p>
+
         {/* Writings link */}
         <Link href="/writings" className="kfl-ghost mb-8 hover:text-gold transition-colors duration-300">
           Writings

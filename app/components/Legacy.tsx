@@ -68,6 +68,11 @@ export default function Legacy() {
           <motion.p variants={fadeUp} className="body text-bone/55">
             Rafael holds Jui Pai within this lineage — full transmission of the complete system.
           </motion.p>
+          {/* TODO (Rafael): hidden until you confirm the tradition sentence and fill the placeholder. Then remove these comment marks.
+          <motion.p variants={fadeUp} className="body text-bone/55">
+            Moy Don Xùn is his kung fu family name. In the Moy Yat tradition, a family name is given by one&rsquo;s Sifu and marks a student as belonging to the family, not only to the class. [PLACEHOLDER: what &ldquo;Xùn&rdquo; means, and when it was given.]
+          </motion.p>
+          */}
           <motion.p variants={fadeUp} className="body text-bone/55">
             Lineage matters not because it creates status. It matters because it preserves understanding. Each generation inherits more than movements. It inherits principles, methods, standards, and ways of thinking that cannot be separated from the art itself.
           </motion.p>

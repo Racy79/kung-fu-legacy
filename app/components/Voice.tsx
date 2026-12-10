@@ -50,9 +50,31 @@ export default function Voice() {
           </p>
         </motion.div>
 
+        {/* ── TODO (Rafael): "Meet the Sifu" video (about 60 seconds) ─────────────
+            Place the file at public/videos/meet-the-sifu.mp4 (and a poster
+            frame at public/images/meet-the-sifu-poster.jpg), then uncomment.
+
+        <motion.div variants={fadeUp} className="relative overflow-hidden mb-14 border border-gold/25">
+          <video
+            src="/videos/meet-the-sifu.mp4"
+            poster="/images/meet-the-sifu-poster.jpg"
+            controls
+            playsInline
+            preload="none"
+            className="w-full h-auto"
+          />
+        </motion.div>
+        ──────────────────────────────────────────────────────────────────── */}
+
         <div className="w-px h-12 bg-gold/30 mb-14" />
 
         <motion.div variants={stagger} className="space-y-8">
+
+          {/* TODO (Rafael): hidden until you fill both placeholders. Then remove these comment marks.
+          <motion.p variants={fadeUp} className="body text-bone/70">
+            I have spent more than thirty years in [PLACEHOLDER: Wing Chun / the martial arts], and my training has been recognized across [PLACEHOLDER: how many, or which] lineages.
+          </motion.p>
+          */}
 
           <motion.p variants={fadeUp} className="body text-bone/70">
             Like many practitioners, I spent years learning forms, drills, applications, and techniques.

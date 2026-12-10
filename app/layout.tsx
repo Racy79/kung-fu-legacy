@@ -66,7 +66,7 @@ const schemaMarkup = {
   '@context': 'https://schema.org',
   '@type': 'SportsActivityLocation',
   name: 'Kung Fu Legacy',
-  description: 'Authentic Wing Chun instruction and personal development in Converse, Texas under Sifu Rafael Gonzalez. Direct lineage from Yip Man (Ip Man) through Moy Yat and Moy Don.',
+  description: 'Private Wing Chun apprenticeship in Converse, Texas (San Antonio area) under Sifu Rafael Gonzalez. Direct lineage from Yip Man (Ip Man) through Moy Yat and Moy Don.',
   url: 'https://thekungfulegacy.com',
   telephone: '+17879406694',
   address: {
@@ -74,11 +74,6 @@ const schemaMarkup = {
     addressLocality: 'Converse',
     addressRegion: 'TX',
     addressCountry: 'US',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 29.5135,
-    longitude: -98.3126,
   },
   founder: {
     '@type': 'Person',

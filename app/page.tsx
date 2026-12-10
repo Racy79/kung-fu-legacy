@@ -4,6 +4,7 @@ import TheRoom from './components/TheRoom'
 import Shift from './components/Shift'
 import Experience from './components/Experience'
 import Integration from './components/Integration'
+import Apprenticeship from './components/Apprenticeship'
 import Legacy from './components/Legacy'
 import Voice from './components/Voice'
 import Testimonials from './components/Testimonials'
@@ -22,6 +23,7 @@ export default function Home() {
       <Shift />
       <Experience />
       <Integration />
+      <Apprenticeship />
       <Legacy />
       <Voice />
       <Testimonials />
