@@ -10,7 +10,7 @@ When someone applies:
 
 When you click Accept or Reject, a page opens and asks you to **Confirm**. Only then does he get the invitation (or the decline) and the Sheet updates. Email scanners can't trigger it, and nobody can fake the links.
 
-The wording of all three applicant emails is in `app/lib/automation/emails.ts`, marked DRAFT. Approve or change it before going live.
+The wording of all three applicant emails is in `app/lib/automation/emails.ts`, approved by Rafael on 2026-12-10 (D-008).
 
 ---
 

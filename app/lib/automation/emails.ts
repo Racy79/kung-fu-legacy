@@ -1,10 +1,9 @@
 // Every email the application process sends, in one place.
 //
-// ─── WORDING: DRAFT, AWAITING RAFAEL'S APPROVAL ───────────────────────────────
-// The three applicant emails below (received / accepted / not accepted) are
-// drafts in the site's voice: calm, serious, no hype. Rafael approves or edits
-// them before this goes live. No price, format or schedule is mentioned
-// (DECISIONS.md D-003 to D-005).
+// ─── WORDING: APPROVED BY RAFAEL, 2026-12-10 (DECISIONS.md D-008) ─────────────
+// The three applicant emails below (received / accepted / not accepted) are in
+// the site's voice: calm, serious, no hype. Change wording only with Rafael's
+// approval. No price, format or schedule is mentioned (D-003 to D-005).
 // ──────────────────────────────────────────────────────────────────────────────
 
 import { Resend } from 'resend'
