@@ -27,7 +27,11 @@ export const config = {
   sheetId: process.env.GOOGLE_SHEET_ID || '',
   sheetTab: process.env.GOOGLE_SHEET_TAB || 'Applicants',
   googleClientEmail: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || '',
-  googlePrivateKey: (process.env.GOOGLE_PRIVATE_KEY || '').replace(/\\n/g, '\n'),
+  // Accepts the key with or without surrounding quotes, and with literal "\n".
+  googlePrivateKey: (process.env.GOOGLE_PRIVATE_KEY || '')
+    .trim()
+    .replace(/^["']|["']$/g, '')
+    .replace(/\\n/g, '\n'),
 }
 
 export const sheetEnabled = () =>
