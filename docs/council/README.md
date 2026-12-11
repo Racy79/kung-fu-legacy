@@ -13,3 +13,4 @@ Claude (in Claude Code) chairs; other AIs advise. Nothing here is a decision unt
 - [2026-12-10: Group lab, weekly or monthly](2026-12-10-lab-frequency-verdict.md): 2 to 1 for monthly, as a protected ritual (Rafael's preference).
 - [2026-12-10: Commitment terms](2026-12-10-commitment-terms-verdict.md): 2 to 1 for 3 months minimum, then month to month with 30 days notice.
 - [2026-12-10: Full board review](2026-12-10-full-board-review.md): every decision re-checked by all specialties; drop "annual", show the price, check the home-business risks.
+- [2026-12-11: Bond-free terms](2026-12-11-bond-free-terms-verdict.md): unanimous for one month at a time, payment link each month, no fees; assessment inside the first month (Chair tie-break).
