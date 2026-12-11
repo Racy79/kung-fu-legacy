@@ -24,6 +24,7 @@ Read this first, every session. It is the short single source of truth. Details 
 6. Record every decision in `DECISIONS.md` (date / decision / reason / source).
 
 ## Hard rules
+The full list is the **Rulebook**, `rules/rulebook.yaml`. Its hard rules are checked by code: run `npm run check` before every commit; GitHub runs it plus a build on every push (`.github/workflows/ci.yml`). At the end of a session, propose new rules from Rafael's feedback for his approval (the "Rule Keeper" job); add them only when he says yes.
 - **Never invent** testimonials, credentials, lineage facts, numbers or quotes. In docs, mark gaps `[PLACEHOLDER]`.
 - **No placeholder text in the site code, not even hidden or commented out.** A line goes on the site only when it is final; until then, park it in `docs/website-brief.md` ("Copy waiting on Rafael").
 - **Never commit secrets** (.env, API keys, the Gmail app password, webhook secrets/URLs).
@@ -35,7 +36,7 @@ Read this first, every session. It is the short single source of truth. Details 
 ## Deploy facts
 - Repo: https://github.com/Racy79/kung-fu-legacy, branch `master`. Local: `C:\Users\rafae\kung-fu-legacy`.
 - Push to `master` → Easypanel on the Hostinger VPS → Rafael clicks Deploy. Domain at Namecheap.
-- Easypanel routes to container **port 80** (DEPLOY.md says 3000; that is out of date).
+- Easypanel routes to container **port 80**.
 - `www.` 308-redirects to `https://thekungfulegacy.com` (`next.config.js`, commit 8378704).
 - **Applications (live since 2026-12-10, D-006):** website form → `app/api/apply` → row in Google Sheet "Kung Fu Legacy — Applicants" + email to Rafael with signed Accept/Reject links → `/decide` confirm page → invitation/decline email + Sheet status. Code in `app/lib/automation/`. Email via Resend from `contact@thekungfulegacy.com` (D-009). Settings are Easypanel env vars (see `docs/automation/SETUP.md`). Google service account `kfl-site@kung-fu-legacy.iam.gserviceaccount.com`; its key file lives at `C:\Users\rafae\Keys\kung-fu-legacy\` (never in the repo). GoHighLevel, n8n and Make.com are not used.
 - Test locally with `EMAIL_DRY_RUN=1` (emails print to the log instead of sending).
@@ -55,8 +56,7 @@ Read this first, every session. It is the short single source of truth. Details 
 | **Session handoff** | `docs/HANDOFF-NEXUS-SESSION.md` |
 
 ## Waiting on Rafael's approval (don't start yet)
-- Website improvements from the 2026-12-10 review (handoff §6).
-- The Rulebook (`rules/*.yaml`, Rule Keeper agent, hard-rule guardrails).
-- Rest of automation Phase 1: "hasn't booked" nudge, call brief for Rafael, Monday summary. (Application log, received email and Accept/Reject are DONE.)
+- Website gaps from the 2026-12-10 review (handoff §6) that need Rafael's input: testimonials, 30+ years / lineage wording, Moy Don Xùn meaning, nutrition, "Meet the Sifu" video, training-hall photos. (Converse now shown on the site: done.)
+- (Phase 1 automation is DONE and live: application log, received email, Accept/Reject, call brief on Accept, 3-day reminders, Monday summary.)
 - Later automation (after price/format decided): contract → Stripe; video feedback; homework check-ins; waitlist nurture.
 - The multi-model Nexus engine (`docs/nexus/spec.md`).

@@ -59,7 +59,7 @@ docker run -p 3000:3000 kung-fu-legacy
 
 | Setting | Value |
 |---|---|
-| Port | `3000` |
+| Port | `80` (the live Easypanel setup routes to port 80) |
 | Health check path | `/` |
 | Restart policy | `always` |
 

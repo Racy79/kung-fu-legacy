@@ -44,12 +44,12 @@ Steps when ready:
 - Submissions go to: rafaelgonzalezrosado@gmail.com
 - Via: n8n workflow "Kung Fu Legacy — Application Form"
 - n8n login: https://legacywingchunmethod.com
-- Production webhook URL: https://legacywingchunmethod.com/webhook/kung-fu-legacy-apply
+- Production webhook URL: (removed from repo 2026-12-10; n8n is no longer used, D-006)
 - EasyPanel env var: WEBHOOK_URL (set in Environment tab as .env file)
 - SMTP credential: rafaelgonzalezrosado@gmail.com via Gmail App Password
 
 ## Environment Variables (EasyPanel → Environment tab)
-WEBHOOK_URL=https://hook.us2.make.com/24itgbw91m3cdyq8j64gwi5mgz6hru16
+WEBHOOK_URL=(removed from repo 2026-12-10; Make.com is no longer used, D-006)
 NEXT_PUBLIC_GA_ID= (add when ready)
 NEXT_PUBLIC_META_PIXEL_ID= (add when ready)
 
