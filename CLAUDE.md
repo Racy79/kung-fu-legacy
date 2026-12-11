@@ -10,7 +10,7 @@ Read this first, every session. It is the short single source of truth. Details 
 
 ## The current offer (see DECISIONS.md for the latest)
 - Private Wing Chun apprenticeship, **by application only**. Positioning: "This is not a martial arts school."
-- **Price: "Tuition is $1,500 a month"** (D-015). Never call it "annual" or "$18,000 a year" to students: they commit to 3 months, then month to month (D-016). Reviewed each January. Stripe still shows $1,000 until Rafael updates it.
+- **Price: "Tuition is $1,500 a month"** (D-015). Never call it "annual" or "$18,000 a year" to students: students pay one month at a time by a payment link, with no autopay, no notice period and no other fees (D-025, keeps clear of the Texas Health Spa Act bond). Reviewed each January. Stripe still shows $1,000 until Rafael updates it.
 - **The price is on the website as one quiet line only** (D-019): "Tuition is $1,500 a month. Admission is by application only." No comparisons, no justification. Agreement terms: `docs/agreement-terms.md`.
 - **Format: one private class a week (44 guaranteed a year) plus a monthly group lab (12 a year).** 4–6 students to start, hard maximum 12 (D-013). Never state slot counts or schedules on the site beyond what is approved.
 - Never state a price, format, slot count or schedule on the site or to clients until DECISIONS.md records it.
@@ -58,6 +58,6 @@ The full list is the **Rulebook**, `rules/rulebook.yaml`. Its hard rules are che
 ## Waiting on Rafael's approval (don't start yet)
 - Website gaps from the 2026-12-10 review (handoff §6) that need Rafael's input: testimonials, 30+ years / lineage wording, Moy Don Xùn meaning, nutrition, "Meet the Sifu" video, training-hall photos. (Converse now shown on the site: done.)
 - (Phase 1 automation is DONE and live: application log, received email, Accept/Reject, call brief on Accept, 3-day reminders, Monday summary.)
-- **Before the first paid student (D-024):** Rafael checks insurance, lawyer (agreement + waiver), city/HOA, business registration and tax set-aside: `docs/before-first-student-checklist.md`. Then Stripe moves to $1,500 a month plus a $300 assessment.
+- **Before the first paid student (D-024):** Rafael checks insurance, lawyer (agreement + waiver), city/HOA, business registration and tax set-aside: `docs/before-first-student-checklist.md`. Then Stripe: a $1,500 monthly payment link the student pays himself (no autopay, no separate assessment fee, D-025). Student agreement draft: `docs/student-agreement-draft.md`.
 - Later automation (price, format and terms are now decided): contract → Stripe; video feedback; homework check-ins; waitlist nurture.
 - The multi-model Nexus engine (`docs/nexus/spec.md`).
