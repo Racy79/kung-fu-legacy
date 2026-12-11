@@ -12,7 +12,7 @@ Read this first, every session. It is the short single source of truth. Details 
 - Private Wing Chun apprenticeship, **by application only**. Positioning: "This is not a martial arts school."
 - **Price: $1,500 a month ($18,000 a year), annual tuition paid monthly** (D-011). Reviewed each January. Stripe still shows $1,000 until Rafael updates it.
 - **Price stays off the website.** Price is discussed only after someone applies.
-- **Format: OPEN.** Undecided between (a) weekly group Apprenticeship Session plus 45-min individual sessions Tue/Thu, and (b) max 6 private students, 1 private class per week plus 1 group lab per month.
+- **Format: one private class a week (44 guaranteed a year) plus a monthly group lab (12 a year).** 4–6 students to start, hard maximum 12 (D-013). Never state slot counts or schedules on the site beyond what is approved.
 - Never state a price, format, slot count or schedule on the site or to clients until DECISIONS.md records it.
 
 ## How to work with Rafael
