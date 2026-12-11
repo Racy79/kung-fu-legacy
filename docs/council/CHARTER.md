@@ -1,6 +1,6 @@
 # Council charter
 
-**Status:** DRAFT v2. **Waiting for Rafael's approval.** Once approved, every session follows it.
+**Status:** APPROVED by Rafael, 2026-12-10 (D-014). Every session follows it.
 
 The council is a **board of advisors**. Each seat holds several professional specialties. For each question, the Chair names **which specialties are "on duty"**, so the right experts speak and nothing important is skipped. The council advises; **Rafael decides.**
 
