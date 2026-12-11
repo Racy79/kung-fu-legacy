@@ -10,7 +10,7 @@ Read this first, every session. It is the short single source of truth. Details 
 
 ## The current offer (see DECISIONS.md for the latest)
 - Private Wing Chun apprenticeship, **by application only**. Positioning: "This is not a martial arts school."
-- **Price: OPEN.** To be set after the automation and market research is done. Stripe currently has $1,000/mo live; that is not a confirmed decision.
+- **Price: $1,500 a month ($18,000 a year), annual tuition paid monthly** (D-011). Reviewed each January. Stripe still shows $1,000 until Rafael updates it.
 - **Price stays off the website.** Price is discussed only after someone applies.
 - **Format: OPEN.** Undecided between (a) weekly group Apprenticeship Session plus 45-min individual sessions Tue/Thu, and (b) max 6 private students, 1 private class per week plus 1 group lab per month.
 - Never state a price, format, slot count or schedule on the site or to clients until DECISIONS.md records it.
