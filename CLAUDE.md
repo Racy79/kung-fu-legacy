@@ -58,5 +58,6 @@ The full list is the **Rulebook**, `rules/rulebook.yaml`. Its hard rules are che
 ## Waiting on Rafael's approval (don't start yet)
 - Website gaps from the 2026-12-10 review (handoff §6) that need Rafael's input: testimonials, 30+ years / lineage wording, Moy Don Xùn meaning, nutrition, "Meet the Sifu" video, training-hall photos. (Converse now shown on the site: done.)
 - (Phase 1 automation is DONE and live: application log, received email, Accept/Reject, call brief on Accept, 3-day reminders, Monday summary.)
-- Later automation (after price/format decided): contract → Stripe; video feedback; homework check-ins; waitlist nurture.
+- **Before the first paid student (D-024):** Rafael checks insurance, lawyer (agreement + waiver), city/HOA, business registration and tax set-aside: `docs/before-first-student-checklist.md`. Then Stripe moves to $1,500 a month plus a $300 assessment.
+- Later automation (price, format and terms are now decided): contract → Stripe; video feedback; homework check-ins; waitlist nurture.
 - The multi-model Nexus engine (`docs/nexus/spec.md`).
