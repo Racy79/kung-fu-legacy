@@ -67,7 +67,7 @@ const tab = () => encodeURIComponent(config.sheetTab)
 /** Adds one applicant as a new row. Returns false if the Sheet isn't set up. */
 export async function appendApplicant(row: string[]): Promise<boolean> {
   if (!sheetEnabled()) return false
-  await sheetsFetch(`/values/${tab()}!A:R:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {
+  await sheetsFetch(`/values/${tab()}!A:R:append?valueInputOption=RAW&insertDataOption=OVERWRITE`, {
     method: 'POST',
     body: JSON.stringify({ values: [row] }),
   })
