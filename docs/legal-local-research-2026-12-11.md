@@ -40,7 +40,7 @@ The exclusions list includes "an entity operated exclusively to teach dance or a
 | **It doesn't apply** to a private apprenticeship | Nothing changes. Keep the written opinion on file. |
 | **It applies** | **Option A:** register and post the bond. That means real cost and paperwork, though the exact cost is UNVERIFIED. **Option B (likely simpler):** restructure to qualify for the exemption: **month to month from the start** (no 3-month term), **no automatic recurring charge** (the student pays each month, for example by a payment link), and the **assessment folded into the first month's tuition rather than a separate fee**. You would still register, but post no bond. |
 
-**Nothing changes until you decide.** D-016 and D-020 stand until the lawyer answers. But **don't sign a student or turn on autopay before that answer.**
+**Decided (D-025, 2026-12-11):** Rafael chose Option B now, without waiting: one month at a time, a payment link each month, no autopay, no notice period, no other fees, the assessment inside the first paid month, and the Texas refund rights written in (council session #6). The lawyer still confirms whether registration is needed and reviews the wording.
 
 ---
 

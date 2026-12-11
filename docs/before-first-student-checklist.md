@@ -19,8 +19,8 @@ Do these **before taking money from anyone**. Each conversation should be short:
 
 ## 2. Lawyer (Texas)
 Bring `docs/agreement-terms.md` and `docs/legal-local-research-2026-12-11.md`.
-- [ ] **Ask this first:** "Does the Texas Health Spa Act (Occupations Code Ch. 702) apply to a private, one-to-one martial arts apprenticeship with 4 to 12 students, by application? Martial arts are not in the §702.003(4) exclusions. If it applies, do I need to register and post a bond, or can I qualify for the §702.202 exemption by going month to month, without automatic recurring charges and without a separate assessment fee?" **The answer may change the 3-month commitment, autopay and the $300 assessment** (D-016, D-020).
-- [ ] "Please turn these terms into a student agreement and review it for Texas: the first 3 months committed, then month to month with 30 days' written notice."
+- [ ] **Ask this first:** "Does the Texas Health Spa Act (Occupations Code Ch. 702) apply to a private, one-to-one martial arts apprenticeship with 4 to 12 students, by application? Martial arts are not in the §702.003(4) exclusions. If it applies, do I need to register and post a bond, or can I qualify for the §702.202 exemption by going month to month, without automatic recurring charges and without a separate assessment fee?" The terms are already built for the exemption (D-025): one month at a time, payment link, no autopay, no other fees. Ask: "Do I still need to register? Is a saved card the student pays with each month acceptable? Is the refund rule enforceable as written?"
+- [ ] "Please review this student agreement draft for Texas" (bring `docs/student-agreement-draft.md`): one month at a time, no notice required, no refund when the student stops, refund of unused weeks when the instructor ends it, statutory refunds written in.
 - [ ] "Is the automatic month-to-month renewal fine as written? Does Texas require any specific disclosure or notice?"
 - [ ] "The conduct clause and medical pause both promise a refund of unused prepaid tuition. How should the refund timing be worded?"
 - [ ] "Please draft a liability waiver / release that meets the Texas fair-notice rules (express negligence and conspicuousness, Dresser v. Page Petroleum)." Claude can prepare a first draft to bring.
@@ -42,5 +42,5 @@ Bring `docs/agreement-terms.md` and `docs/legal-local-research-2026-12-11.md`.
 ## 5. After the answers come in
 - [ ] Insurance active before the first assessment (the paid assessment is a lesson, so it counts).
 - [ ] Agreement and waiver final.
-- [ ] Stripe updated from $1,000 to **$1,500 a month**, plus a **$300 assessment** payment (Rafael does this, with guidance).
+- [ ] Stripe updated from $1,000 to **$1,500 a month**, as a **payment link the student pays himself each month** (no autopay, no separate assessment fee, D-025). Rafael does this, with guidance.
 - [ ] Tell Claude the answers; they go into DECISIONS.md.
