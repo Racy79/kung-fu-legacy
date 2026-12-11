@@ -2,7 +2,7 @@
 
 Claude (in Claude Code) chairs; other AIs advise. Nothing here is a decision until Rafael approves it and it is recorded in DECISIONS.md.
 
-- **Seats and roles:** see [CHARTER.md](CHARTER.md): the Steward (ChatGPT, via Rafael's browser), the Apprentice's Voice (Gemini), the Challenger (Muse); Claude chairs. Gemini and Muse run through OpenRouter.
+- **Seats and specialties:** see [CHARTER.md](CHARTER.md). ChatGPT (finance, operations and contracts, enrollment), Gemini (behavioral psychology, premium brand, market research), Muse (red team, risk, the skeptical prospect); Claude chairs. ChatGPT runs through Rafael's browser; Gemini and Muse through OpenRouter.
 - **How a session runs:** the Chair gives each seat the material and a role → round 1 → the Chair shares everyone's answers and cross-examines → round 2 → the Chair's verdict, with dissent recorded.
 - **Messenger script:** `scripts/council.mjs`. It reads the OpenRouter key from `C:\Users\rafae\Keys\openrouter.txt` (never from the repo), strips anything that looks like a secret, and caps each run at $1.
 - **Rules for every seat:** the Rulebook (`rules/rulebook.yaml`); unsourced numbers must be labeled UNVERIFIED.
