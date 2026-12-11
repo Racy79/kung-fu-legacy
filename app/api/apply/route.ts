@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
     whatYouBring: clean(body.whatYouBring),
     developGoals: clean(body.developGoals, 500),
     commitToTraining: clean(body.commitToTraining, 100),
-    acceptChallenge: clean(body.acceptChallenge, 100),
+    acceptChallenge: clean(body.acceptChallenge),
     willTravel: clean(body.willTravel, 100),
     understandCommunity: clean(body.understandCommunity, 100),
     source: [body.utm_source || 'direct', body.utm_medium || '—', body.utm_campaign || '—']
@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
           ['What they bring', a.whatYouBring],
           ['Goals', a.developGoals],
           ['Can commit', a.commitToTraining],
-          ['Ready to be led', a.acceptChallenge],
+          ['When someone they respected corrected them', a.acceptChallenge],
           ['Will travel', a.willTravel],
           ['Understands community', a.understandCommunity],
           ['Source', a.source],

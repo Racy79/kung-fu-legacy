@@ -38,14 +38,10 @@ const INITIAL: FormData = {
 
 const GOALS = ['Structure', 'Sensitivity', 'Precision', 'Discipline', 'Instructor Development', 'Mastery']
 
-const QUALIFIERS: { field: keyof FormData; question: string }[] = [
+const QUALIFIERS: { field: 'commitToTraining' | 'willTravel' | 'understandCommunity'; question: string }[] = [
   {
     field: 'commitToTraining',
     question: 'Private instruction requires consistent presence — not when convenient, but as a standard. Are you in a place in your life where you can honor that commitment?',
-  },
-  {
-    field: 'acceptChallenge',
-    question: 'You will be corrected directly and specifically. Your technique, your structure, your understanding of the principles — all of it is subject to correction. Are you prepared to receive that without resistance?',
   },
   {
     field: 'willTravel',
@@ -113,7 +109,7 @@ export default function Application() {
     if (!form.whyTrain.trim()) e.whyTrain = 'Please answer this question.'
     if (!form.whatYouBring.trim()) e.whatYouBring = 'Please answer this question.'
     if (!form.commitToTraining) e.commitToTraining = 'Please answer this question.'
-    if (!form.acceptChallenge) e.acceptChallenge = 'Please answer this question.'
+    if (!form.acceptChallenge.trim()) e.acceptChallenge = 'Please answer this question.'
     if (!form.willTravel) e.willTravel = 'Please answer this question.'
     if (!form.understandCommunity) e.understandCommunity = 'Please answer this question.'
     setErrors(e)
@@ -184,6 +180,9 @@ export default function Application() {
           </motion.p>
           <motion.p variants={fadeUp} className="body text-bone/65">
             This is not a trial class. This is an ongoing apprenticeship built around development, accountability, and understanding.
+          </motion.p>
+          <motion.p variants={fadeUp} className="body text-bone/65">
+            Tuition is $1,500 a month. Admission is by application only.
           </motion.p>
         </motion.div>
 
@@ -349,6 +348,16 @@ export default function Application() {
             {/* ── Qualifier questions ────────────────────────────────────── */}
             <div className="space-y-10">
               <p className="label">Commitment</p>
+              <div>
+                <label className="label block mb-3">Tell us about a time someone you respected corrected you. How did you respond?</label>
+                <textarea
+                  rows={5}
+                  value={form.acceptChallenge}
+                  onChange={e => set('acceptChallenge', e.target.value)}
+                  className={`field resize-none ${errors.acceptChallenge ? '!border-gold/60' : ''}`}
+                />
+                {errors.acceptChallenge && <p data-error className="mt-2 kfl-support text-gold">{errors.acceptChallenge}</p>}
+              </div>
               {QUALIFIERS.map(({ field, question }) => (
                 <div key={field}>
                   <p className="body text-bone/65 mb-5">
