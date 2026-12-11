@@ -17,5 +17,5 @@
 
 ## What this means in practice
 - **#1 is not checked by the application form.** Showing the price on the site (council session #2) would filter for it quietly.
-- **#3 needs a way out written into the agreement.** Rafael must be able to end the apprenticeship for conduct, with any unused prepaid tuition refunded, separately from the ordinary 60-day notice. To be written into the commitment terms when they're decided.
+- **#3: the way out is decided** (D-012): "The instructor may end the apprenticeship for conduct at any time; any unused prepaid tuition is refunded." See docs/agreement-terms.md.
 - **On calls, listen to the "ready to be led" answer.** A story is a good sign; a quick "yes" tells you little.
