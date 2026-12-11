@@ -37,7 +37,8 @@ Read this first, every session. It is the short single source of truth. Details 
 - Push to `master` → Easypanel on the Hostinger VPS → Rafael clicks Deploy. Domain at Namecheap.
 - Easypanel routes to container **port 80** (DEPLOY.md says 3000; that is out of date).
 - `www.` 308-redirects to `https://thekungfulegacy.com` (`next.config.js`, commit 8378704).
-- Applications: website form → n8n (legacywingchunmethod.com; planned move to n8n.thekungfulegacy.com) → Rafael's Gmail.
+- **Applications (live since 2026-12-10, D-006):** website form → `app/api/apply` → row in Google Sheet "Kung Fu Legacy — Applicants" + email to Rafael with signed Accept/Reject links → `/decide` confirm page → invitation/decline email + Sheet status. Code in `app/lib/automation/`. Email via Resend from `contact@thekungfulegacy.com` (D-009). Settings are Easypanel env vars (see `docs/automation/SETUP.md`). Google service account `kfl-site@kung-fu-legacy.iam.gserviceaccount.com`; its key file lives at `C:\Users\rafae\Keys\kung-fu-legacy\` (never in the repo). GoHighLevel, n8n and Make.com are not used.
+- Test locally with `EMAIL_DRY_RUN=1` (emails print to the log instead of sending).
 - Stack: Next.js, Tailwind, Framer Motion. Site copy lives in `app/components/*.tsx`; treat that as the truth for current copy.
 
 ## Which docs are current
@@ -48,12 +49,14 @@ Read this first, every session. It is the short single source of truth. Details 
 | **Current working strategy** (Execution Mode, July 2026) | `KFL-CURRENT-STATE-ASSESSMENT.md`, `KFL-ASSUMPTION-REGISTER.md`, `KFL-HORMOZI-SYNTHESIS.md`, `KFL-OFFER-ARCHITECTURE.md`, `KFL-REVENUE-ARCHITECTURE.md`, `KFL-CLIENT-ACQUISITION-ARCHITECTURE.md`, `KFL-APPLICANT-JOURNEY.md`, `KFL-FIRST-YEAR-MEMBER-JOURNEY.md` |
 | **Proposal, not adopted** | `KFL-COMMERCIAL-OPERATING-MODEL.md` (format option a) |
 | **Older, April 2026** (the Blueprint supersedes them; several are stale vs the live site) | `KFL-PROFESSIONAL-BRIEF.md`, `KFL-SITE-BRIEF.md/.txt`, `KFL-SITE-COPY.txt`, `KFL-WEBSITE-AUDIT.md`, `KFL-TRAFFIC-STRATEGY-90DAY.md`, `KFL-AUDIT-BRIEF.txt`, `PROJECT_NOTES.md`, `KFL-V1-BASELINE.md` (its "price hidden" rule is still in force, see D-004) |
-| **Tools** | `KFL-APPLICANT-TRACKER.md` (applicant log) |
+| **Tools** | Applicant log: the Google Sheet (replaces `KFL-APPLICANT-TRACKER.md`) |
+| **Automation** | `docs/automation/phase-1-proposal.md` (plan), `docs/automation/SETUP.md` (setup) |
 | **Nexus / automation drafts** (not approved, build nothing yet) | `docs/nexus/spec.md`, `docs/nexus/business-blueprint.md`, `docs/nexus/business-model.md` (pricing NOT adopted) |
 | **Session handoff** | `docs/HANDOFF-NEXUS-SESSION.md` |
 
 ## Waiting on Rafael's approval (don't start yet)
 - Website improvements from the 2026-12-10 review (handoff §6).
 - The Rulebook (`rules/*.yaml`, Rule Keeper agent, hard-rule guardrails).
-- First automation agents (application → assessment booking → contract → Stripe; video feedback; homework check-ins; waitlist nurture).
+- Rest of automation Phase 1: "hasn't booked" nudge, call brief for Rafael, Monday summary. (Application log, received email and Accept/Reject are DONE.)
+- Later automation (after price/format decided): contract → Stripe; video feedback; homework check-ins; waitlist nurture.
 - The multi-model Nexus engine (`docs/nexus/spec.md`).
