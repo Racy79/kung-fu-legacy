@@ -96,3 +96,46 @@ export async function setStatus(row: number, status: string, when: string): Prom
     body: JSON.stringify({ values: [[status, when]] }),
   })
 }
+
+export interface Applicant {
+  row: number
+  appliedOn: string
+  name: string
+  email: string
+  phone: string
+  status: string
+  statusUpdated: string
+  callBookedFor: string
+  experience: string
+  profession: string
+  whyTrain: string
+  whatTheyBring: string
+  goals: string
+  canCommit: string
+  readyToBeLed: string
+  willTravel: string
+  understandsCommunity: string
+  source: string
+  notes: string
+}
+
+export function toApplicant(r: string[], row: number): Applicant {
+  const v = (i: number) => (r[i] ?? '').toString().trim()
+  return {
+    row,
+    appliedOn: v(0), name: v(1), email: v(2), phone: v(3), status: v(4),
+    statusUpdated: v(5), callBookedFor: v(6), experience: v(7), profession: v(8),
+    whyTrain: v(9), whatTheyBring: v(10), goals: v(11), canCommit: v(12),
+    readyToBeLed: v(13), willTravel: v(14), understandsCommunity: v(15),
+    source: v(16), notes: v(17),
+  }
+}
+
+/** Reads every applicant row (row 2 onward). Empty rows are skipped. */
+export async function readApplicants(): Promise<Applicant[]> {
+  if (!sheetEnabled()) return []
+  const data = (await sheetsFetch(`/values/${tab()}!A2:R`)) as { values?: string[][] }
+  return (data.values ?? [])
+    .map((r, i) => toApplicant(r, i + 2))
+    .filter((a) => a.name || a.email)
+}
