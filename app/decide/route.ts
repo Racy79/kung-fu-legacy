@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { readDecisionToken } from '@/lib/automation/decisionLinks'
 import { acceptedEmail, rejectedEmail, sendEmail } from '@/lib/automation/emails'
-import { findApplicant, setStatus, STATUS } from '@/lib/automation/sheet'
+import { findApplicant, readApplicants, setStatus, STATUS } from '@/lib/automation/sheet'
+import { callBriefEmail, centralNow } from '@/lib/automation/digest'
 import { escapeHtml, firstName, nowCentral } from '@/lib/automation/text'
 
 // The Accept / Reject buttons in Rafael's notification email open this page.
@@ -34,7 +35,7 @@ export async function GET(req: NextRequest) {
   return page(
     accept ? 'Accept this applicant?' : 'Decline this applicant?',
     `<p style="font-size:17px"><strong>${escapeHtml(p.name)}</strong><br><span style="color:#666">${escapeHtml(p.email)}</span></p>
-     <p style="color:#444">${accept ? 'He will receive the invitation email.' : 'He will receive the respectful decline email.'}</p>
+     <p style="color:#444">${accept ? 'They will receive the invitation email.' : 'They will receive the respectful decline email.'}</p>
      <form method="POST" style="margin-top:28px">
        <input type="hidden" name="t" value="${escapeHtml(token)}">
        <button type="submit" style="background:${accept ? '#C6A962' : '#444'};color:${accept ? '#0B0B0B' : '#fff'};border:0;padding:14px 32px;font-size:15px;font-weight:bold;cursor:pointer">
@@ -86,8 +87,23 @@ export async function POST(req: NextRequest) {
     sheetNote = '<p style="color:#b00;font-size:14px">The email was sent, but the sheet could not be updated.</p>'
   }
 
+  // On Accept, email Rafael a one-page call brief (their full application).
+  let briefNote = ''
+  if (accept && found) {
+    try {
+      const row = found.row
+      const a = (await readApplicants()).find((x) => x.row === row)
+      if (a) {
+        await sendEmail(callBriefEmail(a, centralNow().day))
+        briefNote = '<p style="color:#666;font-size:14px">A call brief is on its way to your email.</p>'
+      }
+    } catch (err) {
+      console.error('Call brief failed:', err)
+    }
+  }
+
   return page(
     accept ? 'Invitation sent' : 'Decline sent',
-    `<p>${escapeHtml(p.name)} (${escapeHtml(p.email)}) has been notified.</p>${sheetNote}`,
+    `<p>${escapeHtml(p.name)} (${escapeHtml(p.email)}) has been notified.</p>${sheetNote}${briefNote}`,
   )
 }

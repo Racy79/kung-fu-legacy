@@ -56,16 +56,16 @@ Easypanel → kung-fu-legacy service → **Environment** → add these lines →
 
 If anything doesn't arrive: Easypanel → kung-fu-legacy → **Logs**, and send Claude what it says.
 
-## Your daily and Monday emails (automatic, nothing to set up)
+## Your daily and Monday emails (automatic, nothing to set up, nothing to remember)
 
-The website emails **you** (never applicants), from San Antonio time:
+The website emails **you** (never applicants), San Antonio time:
 
-- **Every Monday, 8 a.m.:** summary: new applications this week, who is waiting on your decision, who is accepted with no call booked, calls in the next 7 days.
-- **Any day, 7 a.m., only when something needs you:**
-  - a **call brief** (their whole application on one page) for each call booked today;
-  - a nudge for anyone **waiting on your decision for 3 days**;
-  - a nudge for anyone **accepted 3 days ago with no call booked**.
+- **The moment you click Accept:** a **call brief**: their phone and whole application on one page, ready for your call.
+- **Every Monday, 8 a.m.:** summary: new applications this week, who is waiting on your decision, who you accepted this week.
+- **7 a.m., only on days something needs you:**
+  - anyone **waiting on your decision for 3 days**;
+  - anyone **accepted 3 days ago**: "have you set up their call?" (sent once).
 
-**One habit makes the call briefs work:** when you book a call, type its date in the Sheet's **"Call booked for"** column, e.g. `12/15/2026 5pm` or `Dec 15 5pm`.
+Optional: if you ever type a call date in the Sheet's "Call booked for" column (e.g. `12/15/2026 5pm`), you also get the brief again that morning, and the call shows in the Monday summary. Skipping it breaks nothing.
 
 To switch these emails off, add `DIGESTS_OFF=1` in Easypanel → Environment and redeploy.

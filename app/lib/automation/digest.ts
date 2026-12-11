@@ -134,9 +134,8 @@ export function buildDaily(apps: Applicant[], today: string): DigestEmail | null
     parts.push('  Their application emails have the Accept / Reject buttons.')
   }
   if (acceptedNoCall.length) {
-    parts.push('', `ACCEPTED ${NUDGE_AFTER_DAYS} DAYS AGO, NO CALL BOOKED YET`)
+    parts.push('', `ACCEPTED ${NUDGE_AFTER_DAYS} DAYS AGO: HAVE YOU SET UP THEIR CALL?`)
     acceptedNoCall.forEach((a) => parts.push(line(a, a.phone ? `, ${a.phone}` : '')))
-    parts.push('  When you book a call, type its date in "Call booked for" (e.g. 12/15/2026 5pm).')
   }
   if (sheetLink()) parts.push('', `Applicants sheet: ${sheetLink()}`)
 
@@ -164,7 +163,10 @@ export function buildWeekly(apps: Applicant[], today: string): DigestEmail {
     return d !== null && d > weekAgo && d <= today
   })
   const waiting = apps.filter((a) => a.status === STATUS.applied)
-  const acceptedNoCall = apps.filter((a) => a.status === STATUS.accepted && !a.callBookedFor)
+  const acceptedThisWeek = apps.filter((a) => {
+    const d = dayOf(a.statusUpdated)
+    return a.status === STATUS.accepted && d !== null && d > weekAgo && d <= today
+  })
   const upcoming = apps
     .filter((a) => {
       const d = dayOf(a.callBookedFor)
@@ -187,12 +189,11 @@ export function buildWeekly(apps: Applicant[], today: string): DigestEmail {
     `WAITING ON YOUR DECISION: ${waiting.length}`,
     ...waiting.map((a) => line(a, since(a.appliedOn))),
     '',
-    `ACCEPTED, NO CALL BOOKED YET: ${acceptedNoCall.length}`,
-    ...acceptedNoCall.map((a) => line(a, since(a.statusUpdated))),
+    `ACCEPTED THIS WEEK: ${acceptedThisWeek.length}`,
+    ...acceptedThisWeek.map((a) => line(a, a.phone ? `, ${a.phone}` : '')),
     '',
-    `CALLS IN THE NEXT 7 DAYS: ${upcoming.length}`,
-    ...upcoming.map((a) => line(a, `: ${a.callBookedFor}`)),
-    '',
+    ...(upcoming.length ? [`CALLS IN THE NEXT 7 DAYS: ${upcoming.length}`,
+      ...upcoming.map((a) => line(a, `: ${a.callBookedFor}`)), ''] : []),
     `ALL TIME: ${apps.length} applied · ${count(STATUS.accepted)} accepted · ${count(STATUS.rejected)} not accepted · ${count(STATUS.applied)} undecided`,
   ]
   if (sheetLink()) parts.push('', `Applicants sheet: ${sheetLink()}`)
@@ -202,4 +203,16 @@ export function buildWeekly(apps: Applicant[], today: string): DigestEmail {
     subject: `Kung Fu Legacy weekly: ${plural(newThisWeek.length, 'new application')}, ${waiting.length} waiting on you`,
     text: parts.join('\n'),
   }
+}
+
+// ── Call brief, sent to Rafael the moment he clicks Accept ───────────────────
+
+export function callBriefEmail(a: Applicant, today: string): DigestEmail {
+  const parts = [
+    `You accepted ${a.name}. Here is their application on one page for your call.`,
+    '',
+    brief(a, today).replace(/^Call: .*\n/m, '').trim(),
+  ]
+  if (sheetLink()) parts.push('', `Applicants sheet: ${sheetLink()}`)
+  return { to: config.notifyEmails, subject: `Call brief: ${a.name}`, text: parts.join('\n') }
 }
