@@ -1,0 +1,11 @@
+# The Council
+
+Claude (in Claude Code) chairs; other AIs advise. Nothing here is a decision until Rafael approves it and it is recorded in DECISIONS.md.
+
+- **Seats:** ChatGPT (Rafael's subscription, through the browser), Gemini and Meta Muse (through OpenRouter).
+- **How a session runs:** the Chair gives each seat the material and a role → round 1 → the Chair shares everyone's answers and cross-examines → round 2 → the Chair's verdict, with dissent recorded.
+- **Messenger script:** `scripts/council.mjs`. It reads the OpenRouter key from `C:\Users\rafae\Keys\openrouter.txt` (never from the repo), strips anything that looks like a secret, and caps each run at $1.
+- **Rules for every seat:** the Rulebook (`rules/rulebook.yaml`); unsourced numbers must be labeled UNVERIFIED.
+
+## Sessions
+- [2026-12-10: Pricing the private mentorship](2026-12-10-pricing-verdict.md): unanimous at $1,500 or above.
