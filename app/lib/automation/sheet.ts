@@ -7,7 +7,7 @@
 // Columns (A–R), must match row 1 of the Sheet:
 // Applied on · Name · Email · Phone · Status · Status updated · Call booked for ·
 // Experience · Profession · Why they want to train · What they bring · Goals ·
-// Can commit · Ready to be led · Will travel · Understands community · Source · Notes
+// Can commit · Ready to be led (since D-021: their story of being corrected) · Will travel · Understands community · Source · Notes
 
 import { createSign } from 'crypto'
 import { config, sheetEnabled } from './config'

@@ -95,7 +95,10 @@ function brief(a: Applicant, today: string): string {
     `  ${a.whatTheyBring}`,
     '',
     `Goals: ${a.goals}`,
-    `Can commit: ${a.canCommit} · Ready to be led: ${a.readyToBeLed} · Will travel: ${a.willTravel} · Understands community: ${a.understandsCommunity}`,
+    `When someone they respected corrected them:`,
+    `  ${a.readyToBeLed}`,
+    '',
+    `Can commit: ${a.canCommit} · Will travel: ${a.willTravel} · Understands community: ${a.understandsCommunity}`,
     a.notes ? `\nYour notes: ${a.notes}` : '',
   ]
     .filter((l, i, arr) => !(l === '' && arr[i - 1] === ''))
