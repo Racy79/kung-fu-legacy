@@ -10,3 +10,4 @@ Claude (in Claude Code) chairs; other AIs advise. Nothing here is a decision unt
 ## Sessions
 - [2026-12-10: Pricing the private mentorship](2026-12-10-pricing-verdict.md): unanimous at $1,500 or above.
 - [2026-12-10: Where the price should appear](2026-12-10-price-placement-verdict.md): 2 to 1 for one quiet line on the site, just above the Apply button.
+- [2026-12-10: Group lab, weekly or monthly](2026-12-10-lab-frequency-verdict.md): 2 to 1 for monthly, as a protected ritual (Rafael's preference).
