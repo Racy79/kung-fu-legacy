@@ -22,6 +22,8 @@ const checks = [
   {
     id: 'no-price-on-site',
     applies: SITE,
+    // The one approved price line (D-019). Any other wording still fails.
+    allowExact: ['Tuition is $1,500 a month. Admission is by application only.'],
     patterns: [/\$\s?\d[\d,]*(\.\d\d)?(?!\})/, /\bper month\b/i, /\/\s?mo\b/i, /\ba month\b/i, /\bUSD\b/],
   },
   {
@@ -89,6 +91,7 @@ for (const f of files) {
   text.split(/\r?\n/).forEach((line, i) => {
     for (const c of relevant) {
       if (line.includes(`rules-ok: ${c.id}`)) continue
+      if (c.allowExact?.includes(line.trim())) continue
       for (const p of c.patterns) {
         const m = line.match(p)
         if (m) {

@@ -18,9 +18,9 @@ rules:
   - id: no-price-on-site
     type: restriction
     strength: hard
-    rule: No price (dollar amounts, "per month", "/mo") anywhere on the website.
-    why: The wrong man screens himself out on commitment before price. Price is discussed only after someone applies.
-    source: DECISIONS.md D-004, Rafael 2026-12-10
+    rule: The only price on the website is the one approved line, exactly as written - "Tuition is $1,500 a month. Admission is by application only." No other dollar amounts, "per month", "/mo", comparisons or justification. Never "annual" or "$18,000 a year".
+    why: The price line screens for financial stability and makes calls confirm the price, not reveal it. Students commit to 3 months, then month to month, so "annual" would overpromise.
+    source: DECISIONS.md D-019 and D-015 (replace D-004), Rafael 2026-12-11
 
   - id: no-placeholders-on-site
     type: restriction
@@ -111,5 +111,5 @@ rules:
   - id: offer-status
     type: context
     strength: soft
-    rule: Private Wing Chun apprenticeship, by application only. Price OPEN (D-003). Format OPEN (D-005).
+    rule: Private Wing Chun apprenticeship, by application only. Tuition $1,500 a month (D-015); first 3 months committed, then month to month (D-016). One private class a week plus a monthly group lab, 4-6 students, max 12 (D-013). The price line is the only offer detail on the site (D-019); format, slot counts and schedule stay off it.
     source: DECISIONS.md
