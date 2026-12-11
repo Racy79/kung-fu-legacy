@@ -6,7 +6,7 @@ Last night the council worked through everything on its own:
 
 Below are the decisions waiting for you. Each comes with the recommendation, the reasoning, how the council voted, and what happens if you approve.
 
-**How to answer:** "approve all", or "approve all except 3 and 6", or change any one in your own words. Nothing below is final until you say so.
+**Status:** APPROVED in full by Rafael, 2026-12-11 ("Approve all"). Recorded as D-015 to D-024 in DECISIONS.md.
 
 Full council records: `docs/council/2026-12-10-commitment-terms-verdict.md` and `docs/council/2026-12-10-full-board-review.md`. Total cost of all five sessions: about **$0.50** of your $10.
 

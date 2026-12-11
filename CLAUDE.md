@@ -10,8 +10,8 @@ Read this first, every session. It is the short single source of truth. Details 
 
 ## The current offer (see DECISIONS.md for the latest)
 - Private Wing Chun apprenticeship, **by application only**. Positioning: "This is not a martial arts school."
-- **Price: $1,500 a month ($18,000 a year), annual tuition paid monthly** (D-011). Reviewed each January. Stripe still shows $1,000 until Rafael updates it.
-- **Price stays off the website.** Price is discussed only after someone applies.
+- **Price: "Tuition is $1,500 a month"** (D-015). Never call it "annual" or "$18,000 a year" to students: they commit to 3 months, then month to month (D-016). Reviewed each January. Stripe still shows $1,000 until Rafael updates it.
+- **The price is on the website as one quiet line only** (D-019): "Tuition is $1,500 a month. Admission is by application only." No comparisons, no justification. Agreement terms: `docs/agreement-terms.md`.
 - **Format: one private class a week (44 guaranteed a year) plus a monthly group lab (12 a year).** 4–6 students to start, hard maximum 12 (D-013). Never state slot counts or schedules on the site beyond what is approved.
 - Never state a price, format, slot count or schedule on the site or to clients until DECISIONS.md records it.
 

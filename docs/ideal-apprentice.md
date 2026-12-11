@@ -16,6 +16,6 @@
 > "I know what I want financially, and I'm looking for the right few people to build it with. I don't need a yes from the wrong ones."
 
 ## What this means in practice
-- **#1 is not checked by the application form.** Showing the price on the site (council session #2) would filter for it quietly.
-- **#3: the way out is decided** (D-012): "The instructor may end the apprenticeship for conduct at any time; any unused prepaid tuition is refunded." See docs/agreement-terms.md.
-- **On calls, listen to the "ready to be led" answer.** A story is a good sign; a quick "yes" tells you little.
+- **#1 is checked by the price line on the site** (D-019): "Tuition is $1,500 a month. Admission is by application only." Only people for whom that is comfortable apply.
+- **#3: the way out is decided** (D-017): "The instructor may end the apprenticeship at any time for conduct that is unsafe, abusive, dishonest or persistently disrespectful. Any unused prepaid tuition is refunded." "Persistently disrespectful" is the pride exit.
+- **Humility, before the call:** the form asks "Tell us about a time someone you respected corrected you. How did you respond?" (D-021). **On the call:** "Someone like you is used to leading. How do you feel about following a teacher?" A real story is a good sign; a quick "yes" tells you little.
