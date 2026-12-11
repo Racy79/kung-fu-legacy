@@ -1,0 +1,115 @@
+# THE RULEBOOK: Kung Fu Legacy
+#
+# Rafael's rules, written once, kept forever. Every session and every agent
+# reads this file. Each rule has:
+#   id        short name
+#   type      restriction (never do) | desire (always do) | context (facts)
+#   strength  hard = a code check blocks any change that breaks it
+#                    (scripts/check-rules.mjs, run on every push by GitHub)
+#             soft = guidance; agents follow it, no automatic check
+#   why       the reason
+#   source    where and when Rafael set it
+#
+# New rules are added only with Rafael's approval. Never delete a rule:
+# mark it `retired: <date>` with the reason.
+
+rules:
+  # ── Hard rules: checked by code on every push ──────────────────────────────
+  - id: no-price-on-site
+    type: restriction
+    strength: hard
+    rule: The only price on the website is the one approved line, exactly as written - "Tuition is $1,500 a month. Admission is by application only." No other dollar amounts, "per month", "/mo", comparisons or justification. Never "annual" or "$18,000 a year".
+    why: The price line screens for financial stability and makes calls confirm the price, not reveal it. Students commit to 3 months, then month to month, so "annual" would overpromise.
+    source: DECISIONS.md D-019 and D-015 (replace D-004), Rafael 2026-12-11
+
+  - id: no-placeholders-on-site
+    type: restriction
+    strength: hard
+    rule: No placeholder text in site code, not even hidden or commented out (PLACEHOLDER, TODO copy, lorem ipsum, "TBD").
+    why: Placeholders look clumsy if anyone finds them. Unfinished lines wait in docs/website-brief.md.
+    source: DECISIONS.md D-007, Rafael 2026-12-10
+
+  - id: no-secrets-in-repo
+    type: restriction
+    strength: hard
+    rule: Never commit secrets (.env files, API keys, private keys, webhook URLs, passwords).
+    why: The repository is on GitHub; anything committed can leak.
+    source: CLAUDE.md hard rules
+
+  - id: no-street-address
+    type: restriction
+    strength: hard
+    rule: Publish the city (Converse, Texas / San Antonio area) only, never the street address or ZIP code.
+    why: The training hall is Rafael's private home.
+    source: CLAUDE.md hard rules
+
+  - id: no-format-on-site
+    type: restriction
+    strength: hard
+    rule: No class format, slot count or schedule on the site (e.g. "6 students", "once a week", "Tuesday") until DECISIONS.md records it.
+    why: The format is not decided yet.
+    source: DECISIONS.md D-005, Rafael 2026-12-10
+
+  # ── Soft rules: guidance for every session and agent ───────────────────────
+  - id: never-invent
+    type: restriction
+    strength: soft
+    rule: Never invent testimonials, credentials, lineage facts, numbers or quotes.
+    why: Trust is the whole business. One invented line undoes it.
+    source: CLAUDE.md hard rules
+
+  - id: site-voice
+    type: desire
+    strength: soft
+    rule: Calm, serious, traditional, mentor-level voice. No hype, no sales-speak.
+    why: The site speaks the way Rafael teaches.
+    source: CLAUDE.md hard rules
+
+  - id: plain-english
+    type: desire
+    strength: soft
+    rule: Explain in plain English, no jargon, with the why behind each choice. One question at a time.
+    why: Rafael is learning AI automation and wants decisions, not homework.
+    source: Handoff §2, Rafael
+
+  - id: minimize-back-and-forth
+    type: desire
+    strength: soft
+    rule: Do the work; bring Rafael decisions and finished results to approve. Minimize his copy-paste.
+    why: "This back and forth is exactly what I want to avoid."
+    source: Handoff §2, Rafael
+
+  - id: no-manual-habits
+    type: desire
+    strength: soft
+    rule: Automations must not depend on Rafael remembering a manual step (typing dates, updating columns).
+    why: "That habit is too specific and I don't think I'll remember."
+    source: Rafael, 2026-12-10 (call brief now sent on Accept)
+
+  - id: gates
+    type: restriction
+    strength: soft
+    rule: Big work goes proposal → spec → Rafael's approval → build, on a branch. Nothing merges to master without his explicit OK. Never deploy; Rafael deploys in Easypanel.
+    why: Rafael keeps final authority.
+    source: CLAUDE.md, Handoff §2
+
+  - id: reconcile-dont-redo
+    type: restriction
+    strength: soft
+    rule: Don't redo existing strategy. Mark outdated docs SUPERSEDED with a banner; never delete them.
+    why: The strategy work is sound; what was missing was reconciliation.
+    source: CLAUDE.md, KFL-CURRENT-STATE-ASSESSMENT.md
+
+  - id: emails-only-to-rafael-unless-approved
+    type: restriction
+    strength: soft
+    rule: New automated emails to applicants or students need Rafael's approval of the wording first. Emails to Rafael himself do not.
+    why: Anything a client reads speaks in his name.
+    source: DECISIONS.md D-008
+
+  # ── Context: facts every agent should know ──────────────────────────────────
+  - id: offer-status
+    type: context
+    strength: soft
+    rule: Private Wing Chun apprenticeship, by application only. Tuition $1,500 a month (D-015); first 3 months committed, then month to month (D-016). One private class a week plus a monthly group lab, 4-6 students, max 12 (D-013). The price line is the only offer detail on the site (D-019); format, slot counts and schedule stay off it.
+    source: DECISIONS.md

@@ -50,7 +50,7 @@ export default function Voice() {
           </p>
         </motion.div>
 
-        {/* ── TODO (Rafael): "Meet the Sifu" video (about 60 seconds) ─────────────
+        {/* ── WHEN READY (Rafael): "Meet the Sifu" video (about 60 seconds) ─────────────
             Place the file at public/videos/meet-the-sifu.mp4 (and a poster
             frame at public/images/meet-the-sifu-poster.jpg), then uncomment.
 

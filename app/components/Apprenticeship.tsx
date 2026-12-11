@@ -53,7 +53,7 @@ export default function Apprenticeship() {
           The training addresses the whole practitioner: the body that carries the structure, the nutrition that sustains it, and the mind that directs it.
         </motion.p>
 
-        {/* ── TODO (Rafael): Training hall photos ──────────────────────────────
+        {/* ── WHEN READY (Rafael): Training hall photos ──────────────────────────────
             2–3 photos of the training hall go here. Place files in
             public/images/ and uncomment, one block per photo.
 
