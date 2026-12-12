@@ -40,6 +40,7 @@ The full list is the **Rulebook**, `rules/rulebook.yaml`. Its hard rules are che
 - `www.` 308-redirects to `https://thekungfulegacy.com` (`next.config.js`, commit 8378704).
 - **Applications (live since 2026-12-10, D-006):** website form → `app/api/apply` → row in Google Sheet "Kung Fu Legacy — Applicants" + email to Rafael with signed Accept/Reject links → `/decide` confirm page → invitation/decline email + Sheet status. Code in `app/lib/automation/`. Email via Resend from `contact@thekungfulegacy.com` (D-009). Settings are Easypanel env vars (see `docs/automation/SETUP.md`). Google service account `kfl-site@kung-fu-legacy.iam.gserviceaccount.com`; its key file lives at `C:\Users\rafae\Keys\kung-fu-legacy\` (never in the repo). GoHighLevel, n8n and Make.com are not used.
 - Test locally with `EMAIL_DRY_RUN=1` (emails print to the log instead of sending).
+- **Apprentice experience (D-027, branch `claude/student-experience`, not merged yet):** private page `/sifu` (email sign-in link), enrollment + welcome letter + private `/welcome` page, voice practice notes (AI draft via OpenRouter, sent only when Rafael presses Send), lab invitations and reminders, milestone nudges in the 7 a.m. / Monday emails. Code: `app/sifu/`, `app/welcome/`, `app/lib/automation/apprentice*.ts`. Wording waits on Rafael: `docs/student-experience/copy-drafts.md`.
 - Stack: Next.js, Tailwind, Framer Motion. Site copy lives in `app/components/*.tsx`; treat that as the truth for current copy.
 
 ## Which docs are current

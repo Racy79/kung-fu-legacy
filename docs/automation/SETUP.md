@@ -69,3 +69,21 @@ The website emails **you** (never applicants), San Antonio time:
 Optional: if you ever type a call date in the Sheet's "Call booked for" column (e.g. `12/15/2026 5pm`), you also get the brief again that morning, and the call shows in the Monday summary. Skipping it breaks nothing.
 
 To switch these emails off, add `DIGESTS_OFF=1` in Easypanel → Environment and redeploy.
+
+---
+
+## The apprentice experience: one-time setup (after the wording is approved and merged)
+What it is: `docs/student-experience/spec.md` (approved, D-027). Your private page is **thekungfulegacy.com/sifu**.
+
+**One new setting in Easypanel** (kung-fu-legacy → Environment), then Deploy:
+- `OPENROUTER_API_KEY`: your OpenRouter key (the same account the council uses). It's needed only for the voice practice notes. Without it, you can still type notes.
+
+**Optional settings** (leave them out to use the defaults):
+- `SIFU_EMAIL`: where your sign-in link goes. By default, the first `NOTIFY_EMAIL` address.
+- `NOTE_AI_MODEL`: which AI writes the practice-note drafts. By default `google/gemini-3.8-flash`, tested 2026-12-12: about 8 seconds a note, and it kept to your words.
+
+**Nothing to do in the Sheet:** the Apprentices, Practice notes and Labs tabs are created automatically the first time you open /sifu.
+
+**First use:** open thekungfulegacy.com/sifu on your phone → "Email me a sign-in link" → open the email on the same phone → Sign in. You stay signed in for 30 days. Tip: add the page to your home screen.
+
+**Testing on a computer** (nothing is sent, and the real Sheet isn't touched): set `EMAIL_DRY_RUN=1`, `APPRENTICE_STORE_FILE=<a scratch .json path>`, `DECISION_SECRET=<anything>`, `SITE_URL=http://localhost:3005`, and run `npx next dev -p 3005`. Emails, including the sign-in link, print to the terminal.
