@@ -47,8 +47,21 @@ On his private page: **Enroll an apprentice.** He picks the person from his acce
 ### What the apprentice experiences
 After a class, an email: **"Your practice this week"**: Rafael's words, in a calm, consistent frame, ending with the one thing to work on. Over months, these notes become his own record of his development.
 
-### What Rafael does
-On his private page: **Write a practice note.** He picks the apprentice and types, or **speaks using the phone keyboard's microphone**, which turns speech into text. He sees a preview and presses **Send**. About a minute. Every note is also saved, so Rafael can look back at what he told each student.
+### What Rafael does (voice first; Rafael asked for this, 2026-12-12)
+On his private page: **Record a practice note.**
+1. He picks the apprentice, taps **Record**, and talks for a minute, as he would to the student.
+2. **Speech to text:** the recording becomes a transcript.
+3. **AI draft:** an AI turns the transcript into a short, calm email in Rafael's voice, ending with the one thing to work on.
+4. **Rafael sees the draft and must approve it.** He taps **Send**, or edits first. **Nothing is ever sent to a student without his tap.**
+
+**Firm rules for the AI step:**
+- **Only what Rafael said:** no added advice, drills, lineage facts or praise he didn't give. It may tidy, order and shorten; it may not invent. (Rulebook: never invent.)
+- **The audio is deleted** once the transcript exists. Only the approved written note is kept, in the Practice notes tab.
+- The transcript and draft go only to the AI service, never anywhere else. They include no student surname or contact details.
+
+**Engine:** the OpenRouter account Rafael already has, through models that accept audio. The exact model is chosen and tested during the build; the cost is expected to be well under a cent per note (UNVERIFIED until tested). Rafael adds the OpenRouter key as an Easypanel setting (`OPENROUTER_API_KEY`), never in the code.
+
+**Fallback:** if the AI step fails or Rafael prefers, he can type, or dictate with the phone keyboard's microphone, and send his own words as written.
 
 ### Reminders to Rafael
 A gentle line in the 7 a.m. email if a class happened yesterday and no note was sent: *"No practice note yet for [name] after yesterday's class."* It's never repeated, never more than that one line.
@@ -119,7 +132,7 @@ Rafael's nudges to himself (the milestone lines above) are internal and can be a
 - New code sits next to the existing automation (`app/lib/automation/`), using the same email sender, Sheet connection and 7 a.m. / Monday scheduler.
 - Test mode first (`EMAIL_DRY_RUN=1`): I run the full flow locally, from enrolling a test apprentice through the welcome email, a practice note, a lab invite and the reminders, and show Rafael real screenshots.
 - `npm run check` (Rulebook, typecheck) and the build must pass. Nothing merges without Rafael's OK (Gate #2), and he deploys as usual.
-- **Settings Rafael adds in Easypanel:** none expected beyond what exists, unless he picks the address alternative above.
+- **Settings Rafael adds in Easypanel:** `OPENROUTER_API_KEY` for the voice notes (Block 2). Plus the address setting, only if he picks that alternative.
 
 ## Also updated as part of this work
 `KFL-FIRST-YEAR-MEMBER-JOURNEY.md` gets a banner noting that the format changed. It describes the old Saturday group session and the 45-minute weeknight sessions. The current format is a weekly private class plus a monthly lab (D-013, D-026), paid month to month (D-025). The document is reconciled, not deleted.
