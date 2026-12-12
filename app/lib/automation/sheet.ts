@@ -52,7 +52,7 @@ async function accessToken(): Promise<string> {
   return json.access_token
 }
 
-async function sheetsFetch(path: string, init?: RequestInit) {
+export async function sheetsFetch(path: string, init?: RequestInit) {
   const token = await accessToken()
   const res = await fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${config.sheetId}${path}`,

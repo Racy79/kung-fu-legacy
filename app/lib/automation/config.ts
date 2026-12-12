@@ -20,6 +20,15 @@ export const config = {
   // Rafael will reach out personally instead.
   bookingUrl: process.env.BOOKING_URL || '',
 
+  // Where the sign-in link for Rafael's private page (/sifu) goes. Only this
+  // address can ever receive it.
+  sifuEmail: (process.env.SIFU_EMAIL || process.env.NOTIFY_EMAIL || 'rafaelgonzalezrosado@gmail.com').split(',')[0].trim(),
+
+  // Voice practice notes: OpenRouter key and the model that turns a recording
+  // into a draft (any OpenRouter model that accepts audio).
+  openrouterApiKey: process.env.OPENROUTER_API_KEY || '',
+  noteModel: process.env.NOTE_AI_MODEL || 'google/gemini-3.8-flash',
+
   // Secret used to sign the Accept / Reject links so nobody can forge them.
   decisionSecret: process.env.DECISION_SECRET || '',
 
