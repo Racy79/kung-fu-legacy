@@ -1,6 +1,6 @@
 # Spec: the apprentice experience (Blocks 1–3)
 
-**Status:** DRAFT, waiting for Rafael's approval (Gate #1). Nothing is built until he says yes.
+**Status:** APPROVED by Rafael, 2026-12-12 (Gate #1, D-027). Being built on the branch.
 **Date:** 2026-12-12 · **Branch:** `claude/student-experience`
 **Built from:** `KFL-FIRST-YEAR-MEMBER-JOURNEY.md` (the five phases and the "Moments That Matters"), D-013 (weekly private class + monthly lab), D-025 (one month at a time), D-026 (two-hour lab).
 **Not in this spec:** Block 4 (the monthly payment link and the waiting list). It touches Stripe and the agreement, so it waits until Rafael decides to start (D-024).
