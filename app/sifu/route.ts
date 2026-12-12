@@ -18,7 +18,7 @@ const MESSAGES: Record<string, string> = {
   sent: 'If that was your address, a sign-in link is on its way. It works once, for 30 minutes.',
   paused: 'Paused. He receives no emails while paused, and his months stop counting.',
   resumed: 'Welcome back. His months count again from today.',
-  ended: 'Ended. He receives no more emails, and his welcome page is closed.',
+  ended: 'Ended. He receives no more emails, and his welcome page is closed. Consider a personal note thanking him for his time here, naming something specific. How people are treated when they leave is what proves the rest.',
 }
 
 function signInScreen(message = '') {

@@ -88,6 +88,7 @@ Nothing else is added around your words.
 **Before your first class** (Rafael's answers, 2026-12-12):
 - Wear comfortable clothes suited to the weather. All black is preferred, if you have it.
 - Bring water, and a towel if you sweat a lot.
+- You are welcome to arrive about five minutes early.
 - Come clean, in clean clothes. We train close to one another; out of consideration for others, mind any odors.
 
 **The training hall:**
@@ -117,6 +118,8 @@ The meanings are the common Cantonese kung fu family terms. **Rafael to confirm*
 
 **Reaching me:**
 > If you have a question, reply to any of my emails.
+>
+> If you ever need to stop, tell me directly. You will be thanked for your time here, not pursued. *(council session 7)*
 
 **Footer:**
 > This page is private to you. Please don't share the link.
@@ -125,7 +128,5 @@ The meanings are the common Cantonese kung fu family terms. **Rafael to confirm*
 
 ## Still open
 - **Sito:** what it means in our lineage, and whether the other meanings above are right.
-- **Arrival:** on time, or a few minutes early? (Left out until answered.)
-- **The address:** as drafted, the system never stores it, and you text it yourself. Your 7 a.m. email reminds you the day before his first class.
 
-Answered 2026-12-12: what to wear, what to bring, hygiene, etiquette, the terms, and the welcome letter's message ("a unique learning and growth experience").
+Answered 2026-12-12: arrival (about five minutes early, if he wishes); the address (shared personally once he has committed, never stored by the system); what to wear, what to bring, hygiene, etiquette, the terms, and the welcome letter's message ("a unique learning and growth experience").

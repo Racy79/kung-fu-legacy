@@ -62,7 +62,7 @@ export async function GET(req: NextRequest) {
     <p>${escapeHtml(p.lineageIntro)}</p>
     <p style="font-family:Georgia,serif">${p.lineage.map(escapeHtml).join('<br><span class="muted">↓</span><br>')}</p>
 
-    <h2>Reaching me</h2><p>${escapeHtml(p.reach)}</p>
+    <h2>Reaching me</h2><p>${escapeHtml(p.reach)}</p><p>${escapeHtml(p.leaving)}</p>
     <p class="muted" style="margin-top:36px">This page is private to you. Please don't share the link.</p>`
 
   return htmlPage('Welcome', body)

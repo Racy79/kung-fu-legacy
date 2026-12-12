@@ -136,6 +136,7 @@ export const WELCOME_PAGE = {
   beforeFirstClass: [
     'Wear comfortable clothes suited to the weather. All black is preferred, if you have it.',
     'Bring water, and a towel if you sweat a lot.',
+    'You are welcome to arrive about five minutes early.',
     'Come clean, in clean clothes. We train close to one another; out of consideration for others, mind any odors.',
   ],
   etiquette: [
@@ -161,4 +162,6 @@ export const WELCOME_PAGE = {
   lineageIntro: 'The instruction offered here comes through a direct lineage.',
   lineage: ['Yip Man (Ip Man)', 'Moy Yat', 'Thornton Williams (Moy Don)', 'Rafael Gonzalez (Moy Don Xùn)'],
   reach: 'If you have a question, reply to any of my emails.',
+  // Council session 7: freedom to leave is the proof (draft for Rafael's approval).
+  leaving: 'If you ever need to stop, tell me directly. You will be thanked for your time here, not pursued.',
 }

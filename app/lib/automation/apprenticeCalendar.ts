@@ -71,6 +71,8 @@ export function milestoneLines(name: string, n: number): string[] {
   if (n === 12) lines.push(`${name}: one year. The review this month can talk about direction, not just progress.`)
   else if (n % 12 === 0) lines.push(`${name}: ${n / 12} years.`)
   if (n % 3 === 0) lines.push(`${name}: time for a development review.`)
+  // Council session 7: the relationship, not only the technique.
+  if (n === 3 || n === 6 || n % 12 === 0) lines.push(`${name}: what have you learned about him beyond his kung fu, and what deserves your attention?`)
   return lines
 }
 
