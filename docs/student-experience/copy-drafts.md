@@ -16,6 +16,8 @@ Every email ends with the approved signature:
 >
 > You have been accepted as my apprentice.
 >
+> What you are beginning is not a class. It is a path of learning and growth, taught one person at a time, within a living lineage.
+>
 > Your first class is Tuesday, December 22, at 6:00 p.m. After that, we meet every Tuesday at 6:00 p.m.
 >
 > Everything you need before you arrive is on your welcome page. It is yours alone; please keep the link private:
@@ -70,6 +72,8 @@ Nothing else is added around your words.
 **Your letter:**
 > You have been accepted as my apprentice.
 >
+> What you are beginning is not a class. It is a path of learning and growth, taught one person at a time, within a living lineage. It asks a great deal of you: attention, practice, humility. What you bring to it shapes what it gives back.
+>
 > This page has what you need before your first class. Keep it; you can return to it at any time.
 >
 > Sifu Rafael Gonzalez
@@ -81,8 +85,30 @@ Nothing else is added around your words.
 - Once each month, the lab: the apprentices train together for about two hours, training first, then tea and conversation.
 - After each class, I send you a short note: the one thing to work on until we meet again.
 
+**Before your first class** (Rafael's answers, 2026-12-12):
+- Wear comfortable clothes suited to the weather. All black is preferred, if you have it.
+- Bring water, and a towel if you sweat a lot.
+- Come clean, in clean clothes. We train close to one another; out of consideration for others, mind any odors.
+
 **The training hall:**
 > The training hall is in my home in Converse. I will send you the address personally before your first class.
+- Etiquette is part of the training. I will teach it to you as we go; these are the first things you will learn.
+- Bow before entering the training hall.
+- Before and after class, bow to me and to the pictures.
+- Tea follows Chinese custom: the juniors and students serve Sifu first, then the elders. The elders, in turn, look after the students and juniors.
+
+**Words you will hear:**
+> A kung fu family has its own words. You will learn them, and use them:
+- **Sifu**: your teacher
+- **Sigung**: your teacher's teacher
+- **Sihing**: a senior classmate, your elder kung fu brother
+- **Sidai**: a junior classmate, your younger kung fu brother
+- **Simo**: your teacher's wife
+- **Sito**: *(meaning to come from Rafael; until then the word shows on its own)*
+- **Si Bak**: your teacher's senior kung fu brother
+- **Sisuk**: your teacher's junior kung fu brother
+
+The meanings are the common Cantonese kung fu family terms. **Rafael to confirm** they match how the lineage uses them.
 
 **The lineage** (approved site wording, from the Lineage section):
 > The instruction offered here comes through a direct lineage.
@@ -97,11 +123,9 @@ Nothing else is added around your words.
 
 ---
 
-## Questions only Rafael can answer
-These sections stay hidden until you answer. One line each is enough:
-1. **What should he wear** to his first class?
-2. **What should he bring** (water, notebook, anything else)?
-3. **When should he arrive:** on time, or a few minutes early?
-4. **Training-hall etiquette:** shoes, how to greet you, how to address you ("Sifu"?), phones, anything else you expect.
-5. **The address:** as drafted, the system never stores it, and you text it yourself (your daily email reminds you the day before his first class). Is that right?
-6. Would you like the **welcome letter on his page** to say more in your own words, for example why you teach or what the lineage means to you? If yes, tell me in your own words and I'll shape it, without adding anything.
+## Still open
+- **Sito:** what it means in our lineage, and whether the other meanings above are right.
+- **Arrival:** on time, or a few minutes early? (Left out until answered.)
+- **The address:** as drafted, the system never stores it, and you text it yourself. Your 7 a.m. email reminds you the day before his first class.
+
+Answered 2026-12-12: what to wear, what to bring, hygiene, etiquette, the terms, and the welcome letter's message ("a unique learning and growth experience").

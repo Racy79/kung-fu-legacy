@@ -54,6 +54,10 @@ export async function GET(req: NextRequest) {
     <p>${escapeHtml(p.address)}</p>
     ${p.etiquette.length ? list(p.etiquette) : ''}
 
+    <h2>Words you will hear</h2>
+    <p>${escapeHtml(p.termsIntro)}</p>
+    <ul class="plain">${p.terms.map(([term, meaning]) => `<li><strong>${escapeHtml(term)}</strong>${meaning ? `: ${escapeHtml(meaning)}` : ''}</li>`).join('')}</ul>
+
     <h2>The lineage</h2>
     <p>${escapeHtml(p.lineageIntro)}</p>
     <p style="font-family:Georgia,serif">${p.lineage.map(escapeHtml).join('<br><span class="muted">↓</span><br>')}</p>

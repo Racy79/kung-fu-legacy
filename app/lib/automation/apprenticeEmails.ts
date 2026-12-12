@@ -35,6 +35,8 @@ export function welcomeEmail(a: Apprentice, pageUrl: string): Email {
 
 You have been accepted as my apprentice.
 
+What you are beginning is not a class. It is a path of learning and growth, taught one person at a time, within a living lineage.
+
 Your first class is ${when(a.firstClass, a.classTime)} After that, we meet every ${a.classDay} at ${clock(a.classTime)}
 
 Everything you need before you arrive is on your welcome page. It is yours alone; please keep the link private:
@@ -122,6 +124,7 @@ The link works once and expires in 30 minutes. If you didn't ask for it, ignore 
 export const WELCOME_PAGE = {
   letter: [
     'You have been accepted as my apprentice.',
+    'What you are beginning is not a class. It is a path of learning and growth, taught one person at a time, within a living lineage. It asks a great deal of you: attention, practice, humility. What you bring to it shapes what it gives back.',
     'This page has what you need before your first class. Keep it; you can return to it at any time.',
   ],
   howItWorks: [
@@ -129,10 +132,30 @@ export const WELCOME_PAGE = {
     'Once each month, the lab: the apprentices train together for about two hours, training first, then tea and conversation.',
     'After each class, I send you a short note: the one thing to work on until we meet again.',
   ],
-  // What to wear, what to bring, when to arrive. Filled in only with Rafael's own answers.
-  beforeFirstClass: [] as string[],
-  // How to conduct yourself in the training hall. Filled in only with Rafael's own answers.
-  etiquette: [] as string[],
+  // Rafael's answers, 2026-12-12.
+  beforeFirstClass: [
+    'Wear comfortable clothes suited to the weather. All black is preferred, if you have it.',
+    'Bring water, and a towel if you sweat a lot.',
+    'Come clean, in clean clothes. We train close to one another; out of consideration for others, mind any odors.',
+  ],
+  etiquette: [
+    'Etiquette is part of the training. I will teach it to you as we go; these are the first things you will learn.',
+    'Bow before entering the training hall.',
+    'Before and after class, bow to me and to the pictures.',
+    'Tea follows Chinese custom: the juniors and students serve Sifu first, then the elders. The elders, in turn, look after the students and juniors.',
+  ],
+  // Kung fu family terms, Rafael's list, 2026-12-12. A term with no meaning yet shows on its own.
+  termsIntro: 'A kung fu family has its own words. You will learn them, and use them:',
+  terms: [
+    ['Sifu', 'your teacher'],
+    ['Sigung', "your teacher's teacher"],
+    ['Sihing', 'a senior classmate, your elder kung fu brother'],
+    ['Sidai', 'a junior classmate, your younger kung fu brother'],
+    ['Simo', "your teacher's wife"],
+    ['Sito', ''],
+    ['Si Bak', "your teacher's senior kung fu brother"],
+    ['Sisuk', "your teacher's junior kung fu brother"],
+  ] as [string, string][],
   address: 'The training hall is in my home in Converse. I will send you the address personally before your first class.',
   // Approved site copy (app/components/Legacy.tsx).
   lineageIntro: 'The instruction offered here comes through a direct lineage.',
