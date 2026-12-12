@@ -215,6 +215,10 @@ export function callBriefEmail(a: Applicant, today: string): DigestEmail {
     `You accepted ${a.name}. Here is their application on one page for your call.`,
     '',
     brief(a, today).replace(/^Call: .*\n/m, '').trim(),
+    '',
+    '─'.repeat(40),
+    'Your line for the call (D-029):',
+    '"I don\'t promise forever, and I won\'t ask it of you. I promise that while we\'re here, we won\'t waste each other\'s time."',
   ]
   if (sheetLink()) parts.push('', `Applicants sheet: ${sheetLink()}`)
   return { to: config.notifyEmails, subject: `Call brief: ${a.name}`, text: parts.join('\n') }
