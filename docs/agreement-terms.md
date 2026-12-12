@@ -6,7 +6,7 @@ The working list for the student agreement. **All terms are decided** (see DECIS
 | Term | Wording / rule | Decision |
 |---|---|---|
 | Tuition | **"Tuition is $1,500 a month."** The same every month, with nothing extra for five-week months and nothing less during the 8 weeks off (say this plainly). No discounts. Reviewed each January; students get 60 days' written notice before any increase. Never call it "annual". | D-015 |
-| Format | One private class a week (44 guaranteed a year) plus a monthly group lab (12 a year), with 8 weeks off for holidays, travel and illness. Extra gatherings at the instructor's discretion, never guaranteed. | D-013 |
+| Format | One private class a week (44 guaranteed a year) plus a monthly group lab of about two hours, training then tea and conversation (12 a year, D-026), with 8 weeks off for holidays, travel and illness. Extra gatherings at the instructor's discretion, never guaranteed. | D-013 |
 | **One month at a time** | Each month ends by itself unless the student pays for the next. **No notice period is required** to stop. (Rafael may ask for notice as a courtesy, never require it.) | D-025 |
 | **Payment** | Before each month an automatic email sends a **payment link**; the student pays it himself. **No autopay**, no saved card charged automatically, no retries, no late fees. **No payment, no class;** the seat goes to the waiting list. Never accept payment for more than the current month. | D-025 |
 | **No other fees** | No initiation, assessment, uniform, testing or admin fee. Gear and uniform are optional or bought elsewhere. The ceremony is never mentioned (D-023). | D-025 |

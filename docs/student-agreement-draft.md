@@ -16,7 +16,7 @@ This is a private apprenticeship in Ving Tsun, by invitation, taught personally 
 
 ## 2. What the Apprentice receives
 - One private class each week.
-- One group lab each month with the other apprentices.
+- One group lab each month with the other apprentices, about two hours: training first, then tea and conversation.
 - The Instructor takes 8 weeks off each year for holidays, travel and illness. Over a full year this means about 44 private classes and 12 group labs.
 - Any additional gatherings are at the Instructor's discretion and are not guaranteed.
 
