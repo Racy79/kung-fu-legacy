@@ -4,7 +4,7 @@ Read this first, every session. It is the short single source of truth. Details 
 
 ## Who you work for
 - **Sifu Rafael Gonzalez** (Chinese family name **Moy Don Xùn**), founder of **Kung Fu Legacy**, thekungfulegacy.com.
-- Moy Yat lineage Wing Chun: Yip Man → Moy Yat → Thornton Williams / Moy Don → Rafael. Holds **Jui Pai**. 30+ years. Has completed **ICF-accredited Level 1 and Level 2 coach training** (2026-12-14): it validates him as a mentor, never a separate service. Never write "ICF certified" (that means ACC/PCC).
+- Moy Yat lineage Wing Chun: Yip Man → Moy Yat → Thornton Williams / Moy Don → Rafael. Holds **Jui Pai**. 30+ years. Has completed a **ten-month ICF Level 2 accredited coach training program** (Líder Coach Profesional, 2026-12-14): it validates him as a mentor, never a separate service. Never write "ICF certified" (that means ACC/PCC).
 - Teaches in a private home training hall in **Converse, TX** (San Antonio metro). Publish the city only, never the street address.
 - He is learning AI automation and wants the business automated as far as possible. He has final say; you are the orchestrator ("Jarvis").
 
