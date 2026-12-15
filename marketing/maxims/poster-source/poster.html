@@ -1,0 +1,98 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Playfair';src:url(fonts/PlayfairDisplay-400.woff2) format('woff2');font-weight:400 900}
+@font-face{font-family:'Inter';src:url(fonts/Inter-100900.woff2) format('woff2');font-weight:100 900}
+@page{size:8.5in 11in;margin:0}
+:root{--gold:#C6A962;--bone:#E8E3D9;--red:#B0302C;--jade:#3E8E6A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:8.5in;height:11in;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:8.5in;height:11in;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 32%,#3a2a22 0%,#2B1F1A 32%,#161111 72%,#0B0B0B 100%)}
+.f1{position:absolute;inset:.32in;border:1.6px solid rgba(198,169,98,.75)}
+.f2{position:absolute;inset:.41in;border:.8px solid rgba(176,48,44,.75)}
+.c{position:absolute;width:.42in;height:.42in;border-color:var(--gold);border-style:solid}
+.head{position:absolute;top:.62in;left:0;right:0;text-align:center}
+.logos{display:flex;justify-content:center;align-items:center;gap:.32in}
+.logos img.k{height:1.38in;margin:-.28in 0}
+.logos img.e{height:.92in}
+.vr{width:1px;height:.8in;background:#9C8450}
+h1{font-family:Playfair;font-weight:700;color:var(--gold);letter-spacing:.22em;font-size:38pt;margin-top:.14in}
+.rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:.06in 0 .07in}
+.rule span{height:1.2px;width:1.3in;background:#9C8450}
+.rule span.r{background:#9C8450}
+.dia{width:8px;height:8px;background:var(--red);transform:rotate(45deg)}
+.by{font-family:Inter;font-weight:600;font-size:10.5pt;letter-spacing:.3em;color:var(--red)}
+.by b{color:var(--gold);font-weight:600}
+ol{position:absolute;top:2.95in;left:.85in;right:.85in;list-style:none}
+li{display:grid;grid-template-columns:.36in .38in 1fr;align-items:start;column-gap:.1in;margin-bottom:.07in}
+.n{font-family:Playfair;font-weight:700;color:var(--red);font-size:11.4pt;text-align:right;line-height:1.3}
+svg.icon{width:.3in;height:.3in;overflow:visible;margin-top:-.02in}
+svg.icon .s{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+svg.icon .s2{fill:none;stroke:var(--bone);stroke-width:5;stroke-linecap:round;opacity:.6}
+svg.icon .fr{fill:var(--red)} svg.icon .fj{fill:var(--jade)} svg.icon .fg{fill:var(--gold)}
+svg.icon .sr{fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round}
+svg.icon .sj{fill:none;stroke:var(--jade);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+svg.icon .needle{transform:rotate(-45deg);transform-origin:100px 140px}
+.t{font-family:Playfair;font-weight:500;color:var(--bone);font-size:11.4pt;line-height:1.3}
+.t em{font-style:normal;color:var(--gold);font-weight:700}
+.foot{position:absolute;bottom:.62in;left:0;right:0;text-align:center}
+.foot .l1{font-family:Playfair;font-weight:600;color:var(--gold);letter-spacing:.32em;font-size:11pt}
+.foot .l2{font-family:Inter;font-size:7.5pt;letter-spacing:.28em;color:rgba(232,227,217,.75);margin-top:.05in}
+.foot .l3{font-family:Inter;font-weight:600;font-size:9pt;letter-spacing:.1em;color:var(--gold);margin-top:.05in}
+</style></head><body><div class="page">
+<div class="f1"></div><div class="f2"></div>
+<div class="c" style="left:.2in;top:.2in;border-width:2px 0 0 2px"></div><div class="c" style="right:.2in;top:.2in;border-width:2px 2px 0 0"></div>
+<div class="c" style="left:.2in;bottom:.2in;border-width:0 0 2px 2px"></div><div class="c" style="right:.2in;bottom:.2in;border-width:0 2px 2px 0"></div>
+<div class="head">
+ <div class="logos"><img class="k" src="logo.png"><div class="vr"></div><img class="e" src="emblem-gold.png"></div>
+ <h1>MAXIMS</h1>
+ <div class="rule"><span></span><div class="dia"></div><span class="r"></span></div>
+ <div class="by">THORNTON WILLIAMS <b>·</b> MOY DON</div>
+</div>
+<ol id="list"></ol>
+<div class="foot">
+ <div class="rule"><span></span><div class="dia"></div><span class="r"></span></div>
+ <div class="l2">PRIVATE WING CHUN APPRENTICESHIP · IN THE LINEAGE OF MOY YAT · MOY DON</div>
+ <div class="l3">thekungfulegacy.com</div>
+</div>
+</div>
+<script>
+const MAX=[
+ {t:"Relationships matter.",em:["Relationships"],ic:"links"},
+ {t:"No one succeeds alone.",em:["alone."],ic:"network"},
+ {t:"Make friendships because you can.",em:["friendships"],ic:"cups"},
+ {t:"The only real enemy in life … is time.",em:["time."],ic:"hourglass"},
+ {t:"Not every encounter is a level 10, so be measured in your response.",em:["measured"],ic:"gauge"},
+ {t:"A wicked tongue reveals a troubled mind…therefore show compassion.",em:["compassion."],ic:"lotus"},
+ {t:"The object never changes…so one must change one’s perspective.",em:["perspective."],ic:"eye"},
+ {t:"In this life, everyone gets a big break. One must believe it to be true. Then one must prepare for it. Then look for it. And take the opportunity when it presents itself.",em:["big", "break.", "opportunity"],ic:"sun"},
+ {t:"Repetition is the best teacher.",em:["Repetition"],ic:"cycle"},
+ {t:"There are only three choices in life…“yes”, “no” or “maybe”…your life will be clearer when you know whether a “maybe” should be a “yes” or a “no”.",em:["clearer"],ic:"fork"},
+ {t:"Never dwell on the problem…one must learn to move forward…until one finds the solution.",em:["solution."],ic:"mountain"},
+ {t:"Speak Your Truth…Then…Trust Your Future.",em:["Future."],ic:"compass"},
+ {t:"If you don’t have problems in life….you have no value in this world. So, problems are for you to grow…for the challenges ahead. Don’t shrink from the problems but instead, find the solution to the problems. These encounters prepare you for your future success.",em:["success."],ic:"bamboo"},
+ {t:"Good must learn to use goodness to advance its goals to the same level or better than bad wants to use badness to advance its goals…",em:["goodness"],ic:"yinyang"},
+ {t:"Gratitude is the Attitude for a happy life.",em:["Gratitude", "Attitude"],ic:"heart"},
+];
+const ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV"];
+const ICONS={
+ links:`<circle class="s" cx="78" cy="100" r="44" pathLength="1"/><circle class="s" cx="122" cy="100" r="44" pathLength="1"/><path class="fr pop" d="M100 72 a44 44 0 0 1 0 56 a44 44 0 0 1 0 -56z" opacity=".9"/>`,
+ network:`<path class="s" d="M100 40 L50 140 L150 140 Z" pathLength="1"/><path class="s2" d="M100 40 L100 105 M50 140 L100 105 M150 140 L100 105" pathLength="1"/><circle class="fg pop" cx="100" cy="40" r="15"/><circle class="fj pop" cx="50" cy="140" r="15"/><circle class="fr pop" cx="150" cy="140" r="15"/><circle class="fg pop" cx="100" cy="105" r="9"/>`,
+ cups:`<path class="s" d="M28 92 h58 l-8 44 a10 10 0 0 1 -10 8 h-22 a10 10 0 0 1 -10 -8 z" pathLength="1"/><path class="s" d="M114 92 h58 l-8 44 a10 10 0 0 1 -10 8 h-22 a10 10 0 0 1 -10 -8 z" pathLength="1"/><path class="s2" d="M48 80 q-8 -14 0 -26 q8 -12 0 -24 M140 80 q-8 -14 0 -26 q8 -12 0 -24" pathLength="1"/><path class="s" d="M20 160 h160" pathLength="1"/><circle class="fr pop" cx="100" cy="60" r="8"/>`,
+ hourglass:`<path class="s" d="M60 28 h80 M60 172 h80 M68 28 c0 50 64 50 64 72 c0 22 -64 22 -64 72 M132 28 c0 50 -64 50 -64 72 c0 22 64 22 64 72" pathLength="1"/><path class="fr pop" d="M78 60 q22 26 44 0 z"/><path class="fr pop" d="M74 166 q26 -36 52 0 z"/><path class="sr pop" d="M100 100 v58" stroke-dasharray="3 7"/>`,
+ gauge:`<path class="s" d="M30 140 a70 70 0 0 1 140 0" pathLength="1"/><path class="s2" d="M37 112 l10 4 M52 84 l8 7 M76 66 l5 9 M100 60 v10 M124 66 l-5 9 M148 84 l-8 7 M163 112 l-10 4" pathLength="1"/><path class="sj" d="M38 140 a62 62 0 0 1 40 -58" pathLength="1"/><path class="sr" d="M146 80 a62 62 0 0 1 16 60" pathLength="1"/><path class="s needle" d="M100 140 L100 80" pathLength="1"/><circle class="fg pop" cx="100" cy="140" r="9"/>`,
+ lotus:`<path class="s" d="M100 150 C70 120 72 80 100 46 C128 80 130 120 100 150 Z" pathLength="1"/><path class="s" d="M100 150 C60 146 36 118 34 84 C66 90 90 112 100 150 Z" pathLength="1"/><path class="s" d="M100 150 C140 146 164 118 166 84 C134 90 110 112 100 150 Z" pathLength="1"/><path class="sj" d="M40 166 q60 -14 120 0" pathLength="1"/><circle class="fr pop" cx="100" cy="112" r="8"/>`,
+ eye:`<path class="s" d="M20 100 Q100 30 180 100 Q100 170 20 100 Z" pathLength="1"/><circle class="s" cx="100" cy="100" r="30" pathLength="1"/><circle class="fr pop" cx="100" cy="100" r="13"/><path class="s2 spin" d="M100 52 v-18 M100 148 v18 M52 100 h-20 M148 100 h20" pathLength="1"/>`,
+ sun:`<path class="s" d="M20 140 h160" pathLength="1"/><path class="fr pop" d="M56 140 a44 44 0 0 1 88 0 z"/><path class="s2 rays" d="M100 82 v-30 M64 96 l-20 -20 M136 96 l20 -20 M46 124 l-26 -8 M154 124 l26 -8" pathLength="1"/><path class="sj" d="M40 160 h120 M64 176 h72" pathLength="1"/>`,
+ cycle:`<path class="s" d="M100 30 a70 70 0 1 1 -62 38" pathLength="1"/><path class="s" d="M100 58 a42 42 0 1 1 -36 22" pathLength="1"/><path class="sr" d="M28 54 l10 16 l18 -6" pathLength="1"/><circle class="fg pop" cx="100" cy="100" r="12"/>`,
+ fork:`<path class="s" d="M100 180 V110" pathLength="1"/><path class="sj" d="M100 110 Q100 70 40 40" pathLength="1"/><path class="s" d="M100 110 V30" pathLength="1"/><path class="sr" d="M100 110 Q100 70 160 40" pathLength="1"/><circle class="fj pop" cx="40" cy="40" r="10"/><circle class="fg pop" cx="100" cy="28" r="10"/><circle class="fr pop" cx="160" cy="40" r="10"/>`,
+ mountain:`<path class="s" d="M14 170 L76 70 L104 110 L134 60 L190 170 Z" pathLength="1"/><path class="sr" d="M40 170 Q70 150 84 130 T118 96 T136 66" pathLength="1" stroke-dasharray="6 9"/><path class="fr pop" d="M134 60 v-34 l24 9 l-24 9"/>`,
+ compass:`<circle class="s" cx="100" cy="100" r="70" pathLength="1"/><circle class="s2" cx="100" cy="100" r="54" pathLength="1"/><path class="fr pop" d="M100 40 L112 100 L100 100 Z"/><path class="fg pop" d="M100 40 L88 100 L100 100 Z"/><path class="s2 pop" d="M100 160 L112 100 L88 100 Z" style="fill:rgba(232,227,217,.25)"/><circle class="fj pop" cx="100" cy="100" r="7"/>`,
+ bamboo:`<path class="sj" d="M70 180 V30 M120 180 V14" pathLength="1"/><path class="s" d="M62 140 h16 M62 96 h16 M62 56 h16 M112 150 h16 M112 104 h16 M112 60 h16" pathLength="1"/><path class="fj pop" d="M120 60 q34 -6 52 -26 q-30 2 -52 26z"/><path class="fj pop" d="M70 96 q-34 -6 -52 -26 q30 2 52 26z"/><path class="fj pop" d="M120 104 q30 4 46 22 q-28 -2 -46 -22z"/>`,
+ yinyang:`<circle class="s" cx="100" cy="100" r="74" pathLength="1"/><path class="fg pop" d="M100 26 a74 74 0 0 1 0 148 a37 37 0 0 1 0 -74 a37 37 0 0 0 0 -74z"/><circle class="fr pop" cx="100" cy="63" r="10"/><circle class="pop" cx="100" cy="137" r="10" fill="#2B1F1A"/>`,
+ heart:`<path class="s" d="M100 160 C40 118 32 76 58 58 C78 44 96 56 100 74 C104 56 122 44 142 58 C168 76 160 118 100 160 Z" pathLength="1"/><path class="fr pop" d="M100 142 C60 112 56 84 72 74 C86 66 96 76 100 90 C104 76 114 66 128 74 C144 84 140 112 100 142 Z"/><path class="s2 rays" d="M100 40 v-22 M56 34 l-10 -18 M144 34 l10 -18 M28 72 l-20 -6 M172 72 l20 -6" pathLength="1"/>`
+};
+const esc=w=>w.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.getElementById('list').innerHTML=MAX.map((m,i)=>{
+ const words=m.t.split(/\s+/).map(w=>m.em.includes(w)?'<em>'+esc(w)+'</em>':esc(w)).join(' ');
+ return '<li><div class="n">'+(i+1)+'.</div><svg class="icon" viewBox="0 0 200 200">'+ICONS[m.ic]+'</svg><div class="t">'+words+'</div></li>'}).join('');
+</script></body></html>
