@@ -5,6 +5,15 @@ import { getAllWritings } from '@/lib/writings'
 export const metadata: Metadata = {
   title: 'Writings | Kung Fu Legacy',
   description: 'Essays on Wing Chun, transmission, and the discipline of real instruction.',
+  alternates: { canonical: '/writings' },
+  openGraph: {
+    title: 'Writings | Kung Fu Legacy',
+    description: 'Essays on Wing Chun, transmission, and the discipline of real instruction.',
+    url: '/writings',
+    siteName: 'Kung Fu Legacy',
+    images: ['/images/hero.jpg'],
+    type: 'website',
+  },
 }
 
 export default function WritingsIndexPage() {
