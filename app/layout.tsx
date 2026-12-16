@@ -20,6 +20,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://thekungfulegacy.com'),
   verification: {
     google: 'Ov1NIWBODJau4QwAxr3NX-6TTbgejiCAqEtQCyY-lZk',
   },
