@@ -17,3 +17,4 @@ npm-debug.log*
 
 # Council scratch files (requests and raw answers)
 docs/council/.*
+*.tsbuildinfo
